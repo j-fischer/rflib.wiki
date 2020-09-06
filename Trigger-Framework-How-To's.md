@@ -1,4 +1,4 @@
-### Trigger Framework
+### Setting up the Framework
 
 The trigger framework of this library requires custom metadata to be create for any trigger that you create. To add a new trigger, create a new Apex class that implements the `rflib_TriggerHandler` interface and its methods.
 
