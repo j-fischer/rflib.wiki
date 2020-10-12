@@ -56,10 +56,6 @@ Then call the log functions.
 
 ### Logging in Apex using the Batch pattern
 
-Create a logger in your Apex class using the following command.
-
-`rflib_Logger logger = rflib_LoggerUtil.getFactory().createLogger('MyContext');
-
 When using the batched logging pattern, the code is responsible for the publishing of the log events. This means that it is required to call the `rflib_Logger.publishBatchedLogEvents()` method at the end of any transaction. It does not matter what logger it is called on as all loggers manage batched log events globally. Batched logging will reduce the number of DML statements, especially for low log level configurations.
 
 Following is an example of an Aura controller using the batch pattern:
