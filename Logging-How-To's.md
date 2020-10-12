@@ -47,8 +47,8 @@ Then retrieve the logger from your controller or helper code.
 
 Create a logger in your Apex class using one of the following commands:
 
-1. `rflib_Logger logger = rflib_LoggerUtil.getFactory().createLogger('MyContext');`
-2. `rflib_Logger logger = rflib_LoggerUtil.getFactory().createBatchedLogger('MyContext');`
+1. `rflib_Logger logger = rflib_LoggerUtil.getFactory().createLogger('MyContext'); // generally used to create a logger`
+2. `rflib_Logger logger = rflib_LoggerUtil.getFactory().createBatchedLogger('MyContext'); // used to create a logger in specific situations`
 
 Then call the log functions.
 
