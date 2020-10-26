@@ -1,4 +1,4 @@
-### Logging in Lightning Web Component
+### Logging in a Lightning Web Component
 
 Import the log factory using the following import:
 
