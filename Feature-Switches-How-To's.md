@@ -5,6 +5,14 @@ The Feature Switch implementation of rflib is based on Custom Metadata Types, bu
 
 To use Features Switches, simply add a new record to the Custom Metadata Type called "Feature Switch" and check the switch using the Apex utility class `rflib_FeatureSwitch`.
 
+Feature switches are evaluated in the following order where the first value found in the hierarchy will be returned:
+1. User
+2. Public Group
+3. Profile
+4. Global
+
+Public Groups require a direct Group Membership. If multiple groups are assigned, they are evaluated in alphabetical order based on the `DeveloperName` of the Public Group.
+
 The default value for a feature switch without any matching configuration is `false`.
 
 Below is an example on how the feature switch is evaluated in the Trigger Manager class.
