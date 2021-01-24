@@ -77,6 +77,29 @@ public static String doSomething(){
 }
 ```
 
+### Logging using the Apex Finalizer Interface
+
+Similar to the Logger, the `rflib_ogFinalizer` implementation is based on dependency injection and comes with a default implementation. Therefore, an instance can be instantiated using the `rflib_LoggerUtil` class. The following sample code highlights the key elements of a `Finalizer` implementation.
+
+The `rflib_DefaultLogFinalizer` will check the `ParentJobresult` and log an INFO statement if the transaction was successful. If the transaction failed, a FATAL statement with more details will be logged. All log statements that were generated in the `Queuable` will be included in the Log Event. 
+
+```
+public class FinalizerExample implements Queuable {
+
+    private static final rflib_Logger LOGGER = rflib_LoggerUtil.getFactory().createLogger('FinalizerExample');
+
+    public void execute(QueueableContext ctx) {
+        rflib_LogFinalizer logFinalizer = rflib_LoggerUtil.createLogFinalizer(LOGGER);
+
+        System.attachFinalizer(logFinalizer);
+
+        LOGGER.info('Foo bar');
+    }
+}
+```
+
+If you need more work to do in the transaction finalizer other than logging, consider using the [Finalplexer](https://github.com/capeterson/finalplexer) created by Chris Peterson, which allows you to attach multiple finalizer to a single transaction. 
+
 ### Logging in Process Builder and Flow Builder
 
 Logging is also supported in Process Builder and Flow using Apex Actions.
