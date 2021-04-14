@@ -50,9 +50,9 @@ https://login.salesforce.com/packaging/installPackage.apexp?p0=<PACKAGE_VERSION_
 To install latest package via SFDX CLI Plugin:
 
 ```
-sfdx sforce:package:install -p RFLIB@2.0.1-1 -w 10 -s AllUsers -u <your org alias>
-sfdx sforce:package:install -p RFLIB-FS@1.0.1-1 -w 10 -s AllUsers -u <your org alias>
-sfdx sforce:package:install -p RFLIB-TF@1.0.0-1 -w 10 -s AllUsers -u <your org alias>
+sfdx sforce:package:install -p 04t3h000004jqfnAAA -w 10 -s AllUsers -u <your org alias>
+sfdx sforce:package:install -p 04t3h000004jqXEAAY -w 10 -s AllUsers -u <your org alias>
+sfdx sforce:package:install -p 04t3h000004jq2OAAQ -w 10 -s AllUsers -u <your org alias>
 ```
 
 To deploy code:
