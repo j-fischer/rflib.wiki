@@ -1,0 +1,81 @@
+**The settings described on this page apply to RFLIB version 2.6 or later**
+
+## Purpose
+
+Many times when investigating issues, object or field level access can play a role in the root cause analysis. It is relatively easy to find out what permission sets and profiles a user belongs to, but cumbersome to identify what the permissions for relevant objects and fields are. With the Permission Explorer, users can easily review and filter permissions for all profile and permission sets. 
+
+**_Please note that the tool is still in its infancies and will require some future enhancements for better results and usability!_**
+
+## Limitations
+
+Out of the box, Permission Explorer supports querying the permission objects using Apex SOQL. This means that there is a limitation of a maximum of 50,000 records to be retrievable per permission type. In larger orgs with managed packages and lots of permission sets and profiles, there will be easily thrice as many records if not more. For this purpose, RFLIB supports a second approach of using the Salesforce REST API to query all of those records. This approach requires some detailed setup steps in the org as outlined in the section Enabling the REST API Query Mode below. 
+
+## Caching
+Permission Explorer uses client side caching for the result retrieved by the controller actions. After the data is retrieved from the server for the first time, no additional server request for the given Permission Type will be made, but the cached value returned. This will improve the load time, especially when using the REST APi. 
+
+## Enabling the REST API Query Mode
+
+To retrieve more than 50,000 records, the LWC user session must be granted access to the Salesforce REST API, which it does not have by default. To successfully call the REST API from the Apex controller, a Connected App, Authentication Provider and Named Credentials must be configured. The following list describes this set up in details. 
+
+**_Since access to the REST API is significantly slower and consumes API request governor limits, Permission Explorer is optimized to always query permissions with a result set size of less than 50,000 records using the Apex SOQL._**
+
+### Create Connected App
+1. Go to Setup -> App Manager
+2. Click "New Connected App"
+3. Set the following values:
+* Enable OAuth Settings: CHECKED
+* Enable for Device Flow: CHECKED
+* Require Secret for Web Server Flow: CHECKED
+* Require Secret for Refresh Token Flow: CHECKED
+* Callback URL: <leave default>
+* Selected OAuth Scopes: refresh_token + full
+4. Click Save
+
+_All other optional fields can be left empty or unchecked. Use any value for the remaining mandatory fields, i.e. "RFLIB Process Explorer REST API" for the Connected App Name._
+
+### Create Authentication Provider
+Consider opening this in a different tab.
+1. Go to Setup -> Auth Providers
+2. Click "New" button
+3. Set the following values:
+* Provider Type: Salesforce
+* Name: Permission Explorer Auth Provider
+* URL Suffix: <use default>
+* Consumer Key: <copy value from Connected App>
+* Consumer Secret: <copy value from Connected App>
+* Default Scopes: refresh_token full
+4. Click Save
+
+_All other optional fields can be left empty or unchecked._
+
+### Complete Connected App Setup
+1. Copy Callback URL from Authentication Provider setup into the Callback URL field of the Connected App
+
+### Create Named Credentials
+1. Go to Setup -> Named Credentials
+2. Click "New Named Credential" button
+3. Set the following values:
+* Label: RFLIB Permission Explorer
+* Name: rflib_SF_REST_API
+* URL: <Enter the URL of your org, but make sure to use the My Domain version: *.my.salesforce.com>
+* Identity Type: Named Principal
+* Authentication Protocol: OAuth 2.0
+* Authentication Provider: <Select the provider created in the previous step>
+* Scope: refresh_token full
+* _(Option) Uncheck the "Start Authentication Flow on Save" to save the initial setup first before running the flow_
+4. Click Save
+
+**IMPORTANT: Using "rflib_SF_REST_API" as the Named Credential name is a critical to make this configuration work.**
+
+_If "Start Authentication Flow on Save" was unchecked, click Edit and Save on the Named credentials and sign in to the org using a user account with admin permissions. The Authentication Status field should say "Authenticated as <username>"._
+
+### Set the RFLIB Global Config Value
+1. Go to Setup -> Custom Metadata Types
+2. Click "Manage Records" for the "rflib Global Setting" CMT
+3. Click "Edit" for the "Permissions Explorer REST API Enabled" record. 
+4. Set the "Value" field to "TRUE"
+
+The REST API is now enabled for Permission Explorer to retrieve result sets with more than 50,000 records. 
+
+### Credits
+Big thanks to Andres Perez for his [blog describing the setup for the REST API access](https://eltoroit.herokuapp.com/Blog.app?page=ETLC_APIsFromApex). 
