@@ -27,7 +27,7 @@ To retrieve more than 50,000 records, the LWC user session must be granted acces
 * Enable for Device Flow: CHECKED
 * Require Secret for Web Server Flow: CHECKED
 * Require Secret for Refresh Token Flow: CHECKED
-* Callback URL: <leave default>
+* Callback URL: **{leave default}**
 * Selected OAuth Scopes: refresh_token + full
 4. Click Save
 
@@ -40,9 +40,9 @@ Consider opening this in a different tab.
 3. Set the following values:
 * Provider Type: Salesforce
 * Name: Permission Explorer Auth Provider
-* URL Suffix: <use default>
-* Consumer Key: <copy value from Connected App>
-* Consumer Secret: <copy value from Connected App>
+* URL Suffix: **{use default}**
+* Consumer Key: **{copy value from Connected App}**
+* Consumer Secret: **{copy value from Connected App}**
 * Default Scopes: refresh_token full
 4. Click Save
 
@@ -60,14 +60,16 @@ _All other optional fields can be left empty or unchecked._
 * URL: <Enter the URL of your org, but make sure to use the My Domain version: *.my.salesforce.com>
 * Identity Type: Named Principal
 * Authentication Protocol: OAuth 2.0
-* Authentication Provider: <Select the provider created in the previous step>
+* Authentication Provider: **{Select the provider created in the previous step}**
 * Scope: refresh_token full
-* _(Option) Uncheck the "Start Authentication Flow on Save" to save the initial setup first before running the flow_
+* _(Optional) Uncheck the "Start Authentication Flow on Save" to save the initial setup first before running the flow_
 4. Click Save
 
 **IMPORTANT: Using "rflib_SF_REST_API" as the Named Credential name is a critical to make this configuration work.**
 
 _If "Start Authentication Flow on Save" was unchecked, click Edit and Save on the Named credentials and sign in to the org using a user account with admin permissions. The Authentication Status field should say "Authenticated as <username>"._
+
+**NOTE: If the OAuth process fails after authorizing the application, check your security settings for IP range restrictions. You may have to add the Salesforce IP range to the list of valid IP ranges.**
 
 ### Set the RFLIB Global Config Value
 1. Go to Setup -> Custom Metadata Types
