@@ -5,7 +5,7 @@ The trigger framework of this library requires custom metadata to be create for 
 Next, create the actual trigger, i.e. an Account trigger as displayed below. It is recommended to create the trigger for all events so that future trigger additions only require the new class and the custom metadata record.
 
 ```
-trigger AccountTrigger on Account (before insert, after insert, before update, after update, before delete, after delete, before undelete) {
+trigger AccountTrigger on Account (before insert, after insert, before update, after update, before delete, after delete) {
     rflib_TriggerManager.dispatch(Account.SObjectType);
 }
 ```
