@@ -3,6 +3,10 @@ Platform events are currently stored for up to 72 hours, after which they are di
 
 ![Log Monitor - Archive Mode](https://github.com/j-fischer/rflib/blob/master/screenshots/Log_Monitor_Log_Archive.png)
 
+## Configuration
+
+To activate writing log events to the archive, set the `Archive Log Level` to any level between `INFO` and `FATAL`. 
+
 ## Viewing Logs
 In Log Monitor, switch the Connection Mode to "Archive" (1), which will automatically query and display all logs for the current day and render the additional controls. There can only be a maximum of 50,000 log records be displayed at a given time. Use the date-time fields in the title bar (2) to query a subset of the logs that are stored in the archive. 
 If the start time is left blank, it will use the beginning of the current day. If the end time is left blank, it will use NOW as the end time for the query. 
