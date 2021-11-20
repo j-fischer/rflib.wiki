@@ -112,6 +112,8 @@ In Flow Builder, add an `Action` element to your Flow. When the New Action modal
 
 ![alt text](https://github.com/j-fischer/rflib/blob/master/screenshots/Log_Message_Action_Flow.png 'Flow Builder Log Message Action')
 
+**Unlike displayed in the screenshots, please avoid using batched logging, it should only be set to `true` in very rare cases.**
+
 ### Logging Recommendations
 
 Logging is a bit of an art. There is not right or wrong way, so anything described in this section is simply a recommendation based on previous experiences. I hope this will be helpful when writing your code. These are my best practices:
@@ -126,4 +128,4 @@ Logging is a bit of an art. There is not right or wrong way, so anything describ
 -   Use WARN level for situations that are recoverable, but should not really happen in the real world
 -   Reduce log statements by using the formatting feature to easily print multiple variables in a single statement
 -   Use `rflib_HttpRequest` instead of the Apex platform class, this can save hours of debugging integration issues
--   Build your code (controllers, trigger handlers, etc.) for batched logging (see Logging in Apex using the Batch pattern)
+-   Avoid using batched logging unless it is absolutely necessary. It adds complexity to the code that should not be necessary since Salesforce released dedicated Governor limits for Platform Events
