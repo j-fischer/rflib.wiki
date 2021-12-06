@@ -39,7 +39,7 @@ Consider opening this in a different tab.
 2. Click "New" button
 3. Set the following values:
 * Provider Type: Salesforce
-* Name: Permission Explorer Auth Provider
+* Name: rflib Permission Explorer
 * URL Suffix: **{use default}**
 * Consumer Key: **{copy value from Connected App}**
 * Consumer Secret: **{copy value from Connected App}**
