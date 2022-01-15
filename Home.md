@@ -63,3 +63,11 @@ To deploy code:
   <img alt="Deploy to Salesforce"
        src="https://raw.githubusercontent.com/afawcett/githubsfdeploy/master/src/main/webapp/resources/img/deploy.png">
 </a>
+
+To install the logger in a Salesforce Function using NodeJS:
+
+```
+npm install --save rflib
+```
+
+See the [NPM Package Registry record for more details](https://www.npmjs.com/package/rflib).
