@@ -21,6 +21,10 @@ The following lists describe some of the key features of rflib.
 -   Aggregation of log statements when reporting
 -   Using Platform Events for reporting of log statements
 -   Support Batched Logging for when DML statements are not supported
+-   Log Archive using Big Objects
+-   Dashboard for all Object and Field permissions for Profiles and Permission Sets
+-   Supports logging in Flow and Process Builder
+-   Supports Salesforce Functions (NodeJS only)
 
 #### Feature Switches (package RFLIB-FS):
 
