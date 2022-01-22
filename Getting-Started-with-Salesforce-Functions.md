@@ -12,7 +12,7 @@ This will install RFLIB as a NodeJS dependency in the `node_modules` folder and 
 
 ### Function Permission Set
 
-As the [https://developer.salesforce.com/docs/platform/functions/guide/permissions.html#:~:text=Salesforce%20permission%20sets%20are%20used,has%20the%20correct%20data%20permissions](Salesforce Documentation) states: All deployed Functions invoked by an org use the "Functions" permission set in that org when making data requests.
+As the [Salesforce Documentation](https://developer.salesforce.com/docs/platform/functions/guide/permissions.html) states: All deployed Functions invoked by an org use the "Functions" permission set in that org when making data requests.
 
 For RFLIB to be able to retrieve the configuration settings and publish Log Events, the following permissions must be added to the `Functions` Permission Set:
 
