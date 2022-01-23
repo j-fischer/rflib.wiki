@@ -39,7 +39,7 @@ import rflib from "rflib"; // Imports the module
 
 // Note how the "logger" (Salesforce standard) was renamed to "computeLogger"
 export default async function (event, context, computeLogger) { 
-  const logger = rflib.createLogger(context, computeLogger, 'my-js-function-name', false); // Create an RFLIB logger instance
+  const logger = rflib.createLogger(context, computeLogger, 'my-js-function-name'); // Create an RFLIB logger instance
 
   logger.info(`Invoked Function with payload ${JSON.stringify(event.data || {})}`);
 
@@ -60,7 +60,7 @@ export default async function execute(
   context: Context,
   computeLogger: Logger
 ): Promise<OrgInfo> {
-  const logger = rflib.createLogger(context, computeLogger, 'my-ts-function-name', false); // Create an RFLIB logger instance
+  const logger = rflib.createLogger(context, computeLogger, 'my-ts-function-name'); // Create an RFLIB logger instance
 
   logger.info(`Invoked Function with payload ${JSON.stringify(event.data || {})}`);
 
@@ -70,4 +70,6 @@ export default async function execute(
 
 ### Understanding the Function Runtime
 
-The module is unique within the Function runtime. This means that the global log messages are shared between multiple functions. Be aware that Log Event will possibly contain statements from multiple functions that are executed at the same time. This is by design since, similar to RFLIB, there could be other modules that have some global state that is share among all functions. This would allow you to debug issues with concurrency. However, future versions might consider options to provide a log message stack for each logger, but I will wait for community feedback before I start working on that. 
+The module is unique within the Function runtime. This means that the global log messages are shared between multiple functions. Be aware that Log Event will possibly contain statements from multiple functions that are executed at the same time. This is by design since, similar to RFLIB, there could be other modules that have some global state that is share among all functions. This would allow you to debug issues with concurrency. However, future versions might consider options to provide a log message stack for each logger, but I will wait for community feedback before I start working on that.
+
+Depending on how many concurrent Functions requests your compute environment has to handle, it may be beneficial to increase the `Functions Log Size` to a value higher than 100.  
