@@ -82,7 +82,7 @@ If you would like to retrieve a full hierarchical feature switch value, that can
 
 ### Feature Switch in Validation Rules
 
-Validation Rules can also be configured to consider feature switches. However, there is one limitation and that is that the Feature Switch must be mentioned by name. This will make it more difficult to consider the hierarchy, therefore it is recommended to only use feature switches with a `global` scope in validation rules. 
+Validation Rules can also be configured to consider feature switches. However, there is one limitation and that is that the Feature Switch must be mentioned by **API** name. This will make it more difficult to consider the hierarchy, therefore it is recommended to only use feature switches with a `global` scope in validation rules. 
 
 Below is an example of a formula using a feature switch, which is taken from the demo project: 
 
