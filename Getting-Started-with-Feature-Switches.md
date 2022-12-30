@@ -15,6 +15,8 @@ Public Groups require a direct Group Membership. If multiple groups are assigned
 
 The default value for a feature switch without any matching configuration is `false`.
 
+### Feature Switch in Apex
+
 Below is an example on how the feature switch is evaluated in the Trigger Manager class.
 
 ```
@@ -29,6 +31,8 @@ private static void dispatch(rflib_TriggerManager.Args args) {
     // more code...
 }
 ```
+
+### Feature Switch in LWC
 
 You can also use features switches on the client side. For LWC, use the following syntax:
 
@@ -45,6 +49,8 @@ handleSomeEvent(event) {
 }
 
 ```
+
+### Feature Switch in Aura
 
 In Aura components, add the feature switch component in the .cmp file.
 
@@ -64,6 +70,8 @@ In the controller or helper, you can then validate a feature switch with the fol
 })
 ```
 
+### Feature Switch in Flows
+
 In Flow Builder, `Global` feature switches can easily be accessed using the `Get Records` element. See the screenshot below for a sample configuration.
 
 ![alt text](https://github.com/j-fischer/rflib/blob/master/screenshots/Feature_Switch_Flow_Get_Records.png 'Get Records Configuration')
@@ -71,3 +79,14 @@ In Flow Builder, `Global` feature switches can easily be accessed using the `Get
 If you would like to retrieve a full hierarchical feature switch value, that can be overwritten on a profile of user level, use the Apex Action displayed below.
 
 ![alt text](https://github.com/j-fischer/rflib/blob/master/screenshots/Feature_Switch_Flow_Plugin.png 'Apex Action Configuration')
+
+### Feature Switch in Validation Rules
+
+Validation Rules can also be configured to consider feature switches. However, there is one limitation and that is that the Feature Switch must be mentioned by name. This will make it more difficult to consider the hierarchy, therefore it is recommended to only use feature switches with a `global` scope in validation rules. 
+
+Below is an example of a formula using a feature switch, which is taken from the demo project: 
+
+```
+$CustomMetadata.rflib_Feature_Switch__mdt.Data_Load_In_Progress.Turned_On__c = FALSE &&
+TODAY() - Date_Listed__c > 15
+```
