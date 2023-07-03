@@ -17,6 +17,7 @@ As the [Salesforce Documentation](https://developer.salesforce.com/docs/platform
 For RFLIB to be able to retrieve the configuration settings and publish Log Events, the following permissions must be added to the `Functions` Permission Set:
 
 * `Create` permission to the `Log Event` Platform Event object
+* `Create` permission to the `Application Event Occurred Events` Platform Event object
 * `Access` to the `Logger Settings` Custom Settings
 
 ### Logger Settings
