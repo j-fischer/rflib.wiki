@@ -44,6 +44,9 @@ export default async function (event, context, computeLogger) {
 
   logger.info(`Invoked Function with payload ${JSON.stringify(event.data || {})}`);
 
+  const appEventLogger = rflib.createApplicationEventLogger(context, computeLogger); // using NPM module RFLIB v5.0.1
+  appEventLogger.logApplicationEvent('my-event-name', null /* relatedRecordId */, null /* additionalInformation */);
+
   // Business logic here
 }
 ```
@@ -64,6 +67,9 @@ export default async function execute(
   const logger = rflib.createLogger(context, computeLogger, 'my-ts-function-name'); // Create an RFLIB logger instance
 
   logger.info(`Invoked Function with payload ${JSON.stringify(event.data || {})}`);
+
+  const appEventLogger = rflib.createApplicationEventLogger(context, computeLogger); // using NPM module RFLIB v5.0.1
+  appEventLogger.logApplicationEvent('my-event-name', null /* relatedRecordId */, null /* additionalInformation */);
 
   // Business logic here
 }
