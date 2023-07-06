@@ -51,10 +51,14 @@ Then call the log function.
 
 `APP_EVENT_LOGGER.logApplicationEvent('import-sample-data-async', null /* recordId */, null /* addtional details */);`
 
-### Logging in Process Builder and Flow Builder
+### Application Events in Flow Builder
 
 Application Events are also supported in Flow using Apex Actions.
 
 In Flow Builder, add an `Action` element to your Flow. When the New Action modal appears, select `RFLIB` as the category on the left and search for the `Application Event` action in the right column. Once selected, fill out the standard action fields by giving it a unique name and define your log parameters. Please note that there are two optional parameters that can be configured by enabling the toggle at the bottom of the form. The screenshot below illustrates the configuration.
 
 ![alt text](https://github.com/j-fischer/rflib/blob/master/screenshots/Application_Event_Flow.png 'Flow Builder Application Event Action')
+
+### Application Events in Salesforce Functions
+
+To use Application Events in Salesforce Functions, check out the [SF Function Wiki Page](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Salesforce-Functions).
