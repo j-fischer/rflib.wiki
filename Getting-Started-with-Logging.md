@@ -62,7 +62,7 @@ Following is an example of an Aura controller using the batch pattern:
 
 ```
 // This will log all Log Events as batched events, independent of the settings.
-private static final rflib_Logger LOGGER = rflib_LoggerUtil.getFactory().createBatchedLogger('MyController');
+private static final rflib_Logger LOGGER = rflib_LoggerUtil.getFactory().createLogger('MyController');
 
 @AuraEnabled
 public static String doSomething(){
@@ -71,15 +71,13 @@ public static String doSomething(){
         return 'Result';
     } catch (Exception ex) {
         LOGGER.fatal('DoSomething threw an exception', ex);
-    } finally {
-        LOGGER.publishBatchedLogEvents();
     }
 }
 ```
 
 ### Logging using the Apex Finalizer Interface
 
-Similar to the Logger, the `rflib_ogFinalizer` implementation is based on dependency injection and comes with a default implementation. Therefore, an instance can be instantiated using the `rflib_LoggerUtil` class. The following sample code highlights the key elements of a `Finalizer` implementation.
+Similar to the Logger, the `rflib_LogFinalizer` implementation is based on dependency injection and comes with a default implementation. Therefore, an instance can be instantiated using the `rflib_LoggerUtil` class. The following sample code highlights the key elements of a `Finalizer` implementation.
 
 The `rflib_DefaultLogFinalizer` will check the `ParentJobResult` and log an INFO statement if the transaction was successful. If the transaction failed, a FATAL statement with more details will be logged. All log statements that were generated in the `Queuable` will be included in the Log Event. 
 
