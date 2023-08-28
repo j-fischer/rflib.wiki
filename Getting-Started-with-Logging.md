@@ -54,6 +54,24 @@ Then call the log functions.
 
 `logger.debug('This is a test -> {1}: {2}', new List<Object> { 'foo', 'bar' });`
 
+Here is a full example for a controller class.
+
+```
+// This will log all Log Events immediately after their creation, depending on their settings.
+private static final rflib_Logger LOGGER = rflib_LoggerUtil.getFactory().createLogger('MyController');
+
+@AuraEnabled
+public static String doSomething(){
+    try {
+        LOGGER.info('doSomething() invoked');
+        // Application logic here
+        return 'Result';
+    } catch (Exception ex) {
+        LOGGER.fatal('DoSomething threw an exception', ex);
+    } 
+}
+```
+
 ### Logging in Apex using the Batch pattern
 
 When using the batched logging pattern, the code is responsible for the publishing of the log events. This means that it is required to call the `rflib_Logger.publishBatchedLogEvents()` method at the end of any transaction. It does not matter what logger it is called on as all loggers manage batched log events globally. Batched logging will reduce the number of DML statements, especially for low log level configurations.
@@ -62,7 +80,7 @@ Following is an example of an Aura controller using the batch pattern:
 
 ```
 // This will log all Log Events as batched events, independent of the settings.
-private static final rflib_Logger LOGGER = rflib_LoggerUtil.getFactory().createLogger('MyController');
+private static final rflib_Logger LOGGER = rflib_LoggerUtil.getFactory().createBatchedLogger('MyController');
 
 @AuraEnabled
 public static String doSomething(){
@@ -71,6 +89,8 @@ public static String doSomething(){
         return 'Result';
     } catch (Exception ex) {
         LOGGER.fatal('DoSomething threw an exception', ex);
+    } finally {
+        LOGGER.publishBatchedLogEvents();
     }
 }
 ```
