@@ -74,6 +74,8 @@ public static String doSomething(){
 
 ### Logging in Apex using the Batch pattern
 
+**It's important to note that batch logging should only be used in some rare situations. Please use the standard logger instead for best performance.**
+
 When using the batched logging pattern, the code is responsible for the publishing of the log events. This means that it is required to call the `rflib_Logger.publishBatchedLogEvents()` method at the end of any transaction. It does not matter what logger it is called on as all loggers manage batched log events globally. Batched logging will reduce the number of DML statements, especially for low log level configurations.
 
 Following is an example of an Aura controller using the batch pattern:
@@ -90,6 +92,7 @@ public static String doSomething(){
     } catch (Exception ex) {
         LOGGER.fatal('DoSomething threw an exception', ex);
     } finally {
+        // IMPORTANT: This method must be invoked to trigger the publishing of any queued events. 
         LOGGER.publishBatchedLogEvents();
     }
 }
