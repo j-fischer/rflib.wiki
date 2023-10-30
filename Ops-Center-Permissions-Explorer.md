@@ -29,7 +29,7 @@ To retrieve more than 50,000 records, the LWC user session must be granted acces
 * Require Secret for Refresh Token Flow: CHECKED
 * Callback URL: **{leave default}**
 * Selected OAuth Scopes: api
-4. Click Save
+4. Click "Save"
 
 _All other optional fields can be left empty or unchecked. Use any value for the remaining mandatory fields, i.e. "RFLIB Process Explorer REST API" for the Connected App Name._
 
@@ -46,32 +46,64 @@ Consider opening this in a different tab.
 * Consumer Key: **{copy value from Connected App}**
 * Consumer Secret: **{copy value from Connected App}**
 * Default Scopes: api
-4. Click Save
+4. Click 'Save"
 
 _All other optional fields can be left empty or unchecked._
 
 ### Complete Connected App Setup
 1. Copy Callback URL from Authentication Provider setup into the Callback URL field of the Connected App
 
+### Create External Credentials
+1. Go to Setup -> Named Credentials
+2. Select the "External Credentials" tab
+3. Click "New" button
+4. Set the following values:
+* Label: RFLIB Admin User
+* Name: RFLIB_Admin_User
+* Authentication Protocol: OAuth 2.0
+* Authentication Flow Type: Browser Flow
+* Scope: api
+* Authentication Provider: RFLIB Permission Explorer
+
+### Create Principal
+
+Once the External Credential record is saved, scroll down to the "Principals" section and do the following:
+
+1. Client "New" button
+2. Set the following values:
+* Parameter Name: Any name describing the user, i.e. Admin
+* Sequence Number: 1
+* Identity Type: Named Principal
+* Scope: api
+3. Click "Save"
+
 ### Create Named Credentials
 1. Go to Setup -> Named Credentials
-2. Click "New Named Credential" button
+2. Click "New" button
 3. Set the following values:
 * Label: RFLIB Permission Explorer
 * Name: rflib_SF_REST_API
-* URL: <Enter the URL of your org, but make sure to use the My Domain version: *.my.salesforce.com>
-* Identity Type: Named Principal
-* Authentication Protocol: OAuth 2.0
-* Authentication Provider: **{Select the provider created in the previous step}**
-* Scope: refresh_token full
-* _(Optional) Uncheck the "Start Authentication Flow on Save" to save the initial setup first before running the flow_
-4. Click Save
+* URL: <Enter the URL of your org, but make sure to use the My Domain version: https://*.my.salesforce.com>
+* Enabled for Callouts: Checked
+* External Credentials: RFLIB Admin User
+4. Click "Save"
 
 **IMPORTANT: Using "rflib_SF_REST_API" as the Named Credential name is a critical to make this configuration work.**
 
-_If "Start Authentication Flow on Save" was unchecked, click Edit and Save on the Named credentials and sign in to the org using a user account with admin permissions. The Authentication Status field should say "Authenticated as <username>"._
-
 **NOTE: If the OAuth process fails after authorizing the application, check your security settings for IP range restrictions. You may have to add the Salesforce IP range to the list of valid IP ranges.**
+
+### Create Permission Set
+1. Go to Setup -> Permission Sets
+2. Click "New" button
+3. Set the following values:
+* Label: RFLIB Permission Explorer REST
+* API Name: RFLIB_Permission_Explorer_REST
+4. Inside the Permission Set, click on "External Credential Principal Access"
+5. Click "Edit" button
+6. Select the "RFLIB_Admin_User - Admin" entry and move it to the enabled list
+7. Click "Save"
+
+**IMPORTANT: Assign the Permission Set to any user that will use Permission Explorer**
 
 ### Set the RFLIB Global Config Value
 1. Go to Setup -> Custom Metadata Types
@@ -80,6 +112,3 @@ _If "Start Authentication Flow on Save" was unchecked, click Edit and Save on th
 4. Set the "Value" field to "TRUE"
 
 The REST API is now enabled for Permission Explorer to retrieve result sets with more than 50,000 records. 
-
-### Credits
-Big thanks to Andres Perez for his [blog describing the setup for the REST API access](https://eltoroit.herokuapp.com/Blog.app?page=ETLC_APIsFromApex). 
