@@ -50,8 +50,12 @@ Consider opening this in a different tab.
 
 _All other optional fields can be left empty or unchecked._
 
+![](https://github.com/j-fischer/rflib/blob/master/screenshots/Permission_Explorer_Authentication_Provider.png)
+
 ### Complete Connected App Setup
 1. Copy Callback URL from Authentication Provider setup into the Callback URL field of the Connected App
+
+![](https://github.com/j-fischer/rflib/blob/master/screenshots/Permission_Explorer_Connected_App.png)
 
 ### Create External Credentials
 1. Go to Setup -> Named Credentials
@@ -65,6 +69,8 @@ _All other optional fields can be left empty or unchecked._
 * Scope: api
 * Authentication Provider: RFLIB Permission Explorer
 
+![](https://github.com/j-fischer/rflib/blob/master/screenshots/Permission_Explorer_External_Credentials.png)
+
 ### Create Principal
 
 Once the External Credential record is saved, scroll down to the "Principals" section and do the following:
@@ -76,6 +82,8 @@ Once the External Credential record is saved, scroll down to the "Principals" se
 * Identity Type: Named Principal
 * Scope: api
 3. Click "Save"
+
+![](https://github.com/j-fischer/rflib/blob/master/screenshots/Permission_Explorer_Create_Principal.png)
 
 ### Create Named Credentials
 1. Go to Setup -> Named Credentials
@@ -92,6 +100,8 @@ Once the External Credential record is saved, scroll down to the "Principals" se
 
 **NOTE: If the OAuth process fails after authorizing the application, check your security settings for IP range restrictions. You may have to add the Salesforce IP range to the list of valid IP ranges.**
 
+![](https://github.com/j-fischer/rflib/blob/master/screenshots/Permission_Explorer_Named_Credentials.png)
+
 ### Create Permission Set
 1. Go to Setup -> Permission Sets
 2. Click "New" button
@@ -104,6 +114,10 @@ Once the External Credential record is saved, scroll down to the "Principals" se
 7. Click "Save"
 
 **IMPORTANT: Assign the Permission Set to any user that will use Permission Explorer**
+
+![](https://github.com/j-fischer/rflib/blob/master/screenshots/Permission_Explorer_Permission_Set.png)
+
+![](https://github.com/j-fischer/rflib/blob/master/screenshots/Permission_Explorer_Principal_Access.png)
 
 ### Set the RFLIB Global Config Value
 1. Go to Setup -> Custom Metadata Types
