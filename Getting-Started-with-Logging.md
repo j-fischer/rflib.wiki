@@ -52,7 +52,7 @@ Create a logger in your Apex class using one of the following commands:
 
 Then call the log functions.
 
-`logger.debug('This is a test -> {1}: {2}', new List<Object> { 'foo', 'bar' });`
+`logger.debug('This is a test -> {0}: {1}', new List<Object> { 'foo', 'bar' });`
 
 Here is a full example for a controller class.
 
