@@ -28,7 +28,7 @@ To retrieve more than 50,000 records, the LWC user session must be granted acces
 * Require Secret for Web Server Flow: CHECKED
 * Require Secret for Refresh Token Flow: CHECKED
 * Callback URL: **{leave default}**
-* Selected OAuth Scopes: api
+* Selected OAuth Scopes: Manage user data via APIs (api)
 4. Click "Save"
 
 _All other optional fields can be left empty or unchecked. Use any value for the remaining mandatory fields, i.e. "RFLIB Process Explorer REST API" for the Connected App Name._
