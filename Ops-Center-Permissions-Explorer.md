@@ -33,7 +33,7 @@ To retrieve more than 50,000 records, the LWC user session must be granted acces
 
 _All other optional fields can be left empty or unchecked. Use any value for the remaining mandatory fields, i.e. "RFLIB Process Explorer REST API" for the Connected App Name._
 
-* Click on "Manage Consumer Details" to get access to the `Consumer Key` and 'Consumer Secret`, which will open in a different tab. 
+* Click on "Manage Consumer Details" to get access to the `Consumer Key` and `Consumer Secret`, which will open in a different tab. 
 
 ### Create Authentication Provider
 Consider opening this in a different tab.
