@@ -11,7 +11,38 @@ Many times when investigating issues, object or field level access can play a ro
 Out of the box, Permission Explorer supports querying the permission objects using Apex SOQL. This means that there is a limitation of a maximum of 50,000 records to be retrievable per permission type. In larger orgs with managed packages and lots of permission sets and profiles, there will be easily thrice as many records if not more. For this purpose, RFLIB supports a second approach of using the Salesforce REST API to query all of those records. This approach requires some detailed setup steps in the org as outlined in the section Enabling the REST API Query Mode below. 
 
 ## Caching
-Permission Explorer uses client side caching for the result retrieved by the controller actions. After the data is retrieved from the server for the first time, no additional server request for the given Permission Type will be made, but the cached value returned. This will improve the load time, especially when using the REST APi. 
+Permission Explorer uses client side caching for the result retrieved by the controller actions. After the data is retrieved from the server for the first time, no additional server request for the given Permission Type will be made, but the cached value returned. This will improve the load time, especially when using the REST API. 
+
+## User Interface
+
+There are two different flavors of the user interface. The standard mode is for viewing Object and Field Permissions for Profiles and Permission Sets. The extended mode allows to search for users by their name, which will then display Object or Field Permissions for that user.
+
+### Standard Mode
+
+![](https://github.com/j-fischer/rflib/blob/master/screenshots/Permission_Explorer_Explained.png)
+
+1. Select the type of permission to be displayed in the list. The modes were separated due to the different fields that need to be displayed for Object vs Field permissions, and to reduce the number of records to be queried since it could be easily more than 100k records for larger orgs. 
+2. Check the total number of permissions found for the current type. 
+3. Filter the results by Profile or Permission Set name, Object and/or Field API name. Hit `Enter` or click the search button for the search to execute. Searching while typing is not supported in Permission Explorer for performance reasons. 
+4. For the remaining results, navigate through the pages using either the buttons or enter the page number. 
+5. Export the total number of records for the current type to CSV. The name of the file will be automatically determined. 
+
+Optionally, you can search for a user, which will then automatically insert the user's Profile into the search field and filter the results. This link will only appear for Profile types. Additionally, you can change the number of results to be displayed by page using the Gear button. 
+
+### Extended Mode
+
+When searching for the permissions of specific users, there is a slightly different user flow. Select one of the Permissions Type that include the `for a User` suffix and follow the instructions below. Note that, for users, RFLIB will query both Profile and and Permission Set permissions. 
+
+![](https://github.com/j-fischer/rflib/blob/master/screenshots/Permission_Explorer_User_Mode_Explained.png)
+
+1. Input the user's full name. A dropdown will appear with matching user names. Select one of the users from the list, which will search for the user's permissions. 
+2. Check the total number of permissions found for the current type. 
+3. Filter the results by Profile or Permission Set name, Object and/or Field API name. Hit `Enter` or click the search button for the search to execute. Searching while typing is not supported in Permission Explorer for performance reasons. 
+4. For the remaining results, navigate through the pages using either the buttons or enter the page number. 
+5. Aggregate the results for this user. This will take duplicate values and merge the results. For example, if there is a Field that has only a read permissions in the Profile but read and edit permissions in Permission Set XYZ then the aggregated result will match the Profile since this is ultimately the access that the user has. 
+**IMPORTANT: In the aggregated mode, RFLIB will display the first Profile or Permission Set name it finds for any given Object/Field record. This does not represent where the entity that contains all the permissions.**
+
+Just like the standard modes, it is possible to export the user's permission. However, the file name will only contain the user's Salesforce record ID, not the name. Also, one can change the number of records to be displayed on the page.  
 
 ## Enabling the REST API Query Mode
 
