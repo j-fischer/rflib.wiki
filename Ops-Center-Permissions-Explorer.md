@@ -40,7 +40,7 @@ When searching for the permissions of specific users, there is a slightly differ
 3. Filter the results by Profile or Permission Set name, Object and/or Field API name. Hit `Enter` or click the search button for the search to execute. Searching while typing is not supported in Permission Explorer for performance reasons. 
 4. For the remaining results, navigate through the pages using either the buttons or enter the page number. 
 5. Aggregate the results for this user. This will take duplicate values and merge the results. For example, if there is a Field that has only a read permissions in the Profile but read and edit permissions in Permission Set XYZ then the aggregated result will match the Profile since this is ultimately the access that the user has. 
-**IMPORTANT: In the aggregated mode, RFLIB will display the first Profile or Permission Set name it finds for any given Object/Field record. This does not represent where the entity that contains all the permissions.**
+**IMPORTANT: In the aggregated mode, RFLIB will display the first Profile or Permission Set name it finds for any given Object/Field record. This does not represent the entity that contains all the permissions.**
 
 Just like the standard modes, it is possible to export the user's permission. However, the file name will only contain the user's Salesforce record ID, not the name. Also, one can change the number of records to be displayed on the page.  
 
