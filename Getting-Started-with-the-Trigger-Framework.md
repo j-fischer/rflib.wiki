@@ -145,3 +145,12 @@ private class SampleAccountTriggerTest {
     }
 }
 ```
+
+### Feature Switches Used by the Trigger Framework
+
+The Trigger Framework supports two Feature Switches that, when set up, will drive the behavior of the framework. The following table outlines how the Feature Switches need to be set up. 
+
+| Label                           | Feature Switch Name | Switch Name                               | Scope Type           | Description                                                                                                 |
+|---------------------------------|---------------------|-------------------------------------------|----------------------|-------------------------------------------------------------------------------------------------------------|
+| Disable All Retryable Actions   | Any Valid Name      | rflib_Disable_All_Retryable_Actions      | All Scopes Supported | If turned on, all configured Retryable Actions will be ignored for the current user.                        |
+| Disable All Triggers            | Any Valid Name      | rflib_Desable_All_Triggers               | All Scopes Supported | If turned on, all configured Trigger Handlers will be ignored during the transaction for the current user.  |
