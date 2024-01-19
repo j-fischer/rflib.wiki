@@ -146,7 +146,7 @@ private class SampleAccountTriggerTest {
 }
 ```
 
-### Feature Switches Used by the Trigger Framework
+### Feature Switches Supported by the Trigger Framework
 
 The Trigger Framework supports two Feature Switches that, when set up, will drive the behavior of the framework. The following table outlines how the Feature Switches need to be set up. 
 
