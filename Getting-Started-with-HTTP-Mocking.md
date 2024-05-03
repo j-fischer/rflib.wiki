@@ -28,7 +28,7 @@ To configure a mock endpoint, create a new record in the RFLIB HTTP Mock Endpoin
 
 Here is a sample configuration: 
 
-
+![Mock Endpoint Configuration Sample](https://github.com/j-fischer/rflib/blob/master/screenshots/Mock_Endpoint_Configuration_Sample.png)
 
 ### Example: Making a Mocked HTTP Request
 ```java
