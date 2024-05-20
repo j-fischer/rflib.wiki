@@ -6,7 +6,7 @@ RFLIB Logging can be used in Salesforce OmniStudio's OmniScript and Integration 
 
 ## Setup
 
-OmniStudio is provided by Salesforce in several packages using different namespaces. Due to this, RFLIB does not include its Remote Action Apex class within the package. Instead, you need to manually create the `rflib_OmniStudioRemoteActions` and `rflib_OmniStudioRemoteActionsTest` classes provided below. Be sure to replace the placeholder namespace "NS" in `rflib_OmniStudioRemoteActions` with the actual namespace of your installed package, such as "omnistudio" or "vlocity_ins." For guidance on finding your namespace, refer to the Salesforce help page [here](https://help.salesforce.com/s/articleView?id=sf.os_viewing_the_namespace_and_version_of_the_omnistudio_vlocity_package.htm&type=5).
+OmniStudio is provided by Salesforce in several packages using different namespaces. Due to this, RFLIB does not include its Remote Action Apex class within the package. Instead, you need to manually create the `rflib_OmniStudioRemoteActions` and `rflib_OmniStudioRemoteActionsTest` classes provided below. **Be sure to replace the placeholder namespace "NS" in `rflib_OmniStudioRemoteActions` with the actual namespace of your installed package, such as "omnistudio" or "vlocity_ins."** For guidance on finding your namespace, refer to the Salesforce help page [here](https://help.salesforce.com/s/articleView?id=sf.os_viewing_the_namespace_and_version_of_the_omnistudio_vlocity_package.htm&type=5).
 
 ## Logging in Integration Procedures (IP)
 
