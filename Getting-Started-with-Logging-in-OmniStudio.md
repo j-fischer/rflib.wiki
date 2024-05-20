@@ -74,7 +74,7 @@ It is recommended to also check the `Send Only Extra Payload` checkbox.
 
 ![OmniStudio OS App Event Payload](https://github.com/j-fischer/rflib/blob/master/screenshots/OmniStudio_OS_AppEvent_Payload.png)
 
-## Best Practices
+## Recommended Practices
 
 The following bullets represent my thoughts on how to use RFLIB in OmniStudio. These are just suggestions and I would love to hear more ideas on how to better use the framework. Here are my thoughts:
 
