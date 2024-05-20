@@ -24,7 +24,7 @@ To create a log message within an IP, follow the steps below:
 
 It is recommended to also check the `Send Only Additional Input` checkbox. 
 
-![OmniStudio IP Logging](https://github.com/j-fischer/rflib/blob/master/screenshots/OmniSudio_IP_Logging.png)
+![OmniStudio IP Logging](https://github.com/j-fischer/rflib/blob/master/screenshots/OmniStudio_IP_Logging.png)
 
 Using this approach with honor all `Logger Settings` configuration values that the framework comes with and set all automatically populated values on the log messages. 
 
@@ -40,7 +40,7 @@ To add a log message to your script, follow the steps below:
 4. Set the "Invoke Method" to `Fire and Forget`
 5. Set the Remote Class to `rflib_OmniStudioRemoteActions` and the Remote Method to `LogMessage`
 
-![OmniStudio OS Logging Properties](https://github.com/j-fischer/rflib/blob/master/screenshots/OmniSudio_OS_Logging_Properties.png)
+![OmniStudio OS Logging Properties](https://github.com/j-fischer/rflib/blob/master/screenshots/OmniStudio_OS_Logging_Properties.png)
 
 6. Add Extra Payload:
  * `context`: The common name for the log message, i.e. the name of the OmniScript. 
@@ -49,7 +49,7 @@ To add a log message to your script, follow the steps below:
 
 It is recommended to also check the `Send Only Extra Payload` checkbox. 
 
-![OmniStudio OS Logging Payload](https://github.com/j-fischer/rflib/blob/master/screenshots/OmniSudio_OS_Logging_Payload.png)
+![OmniStudio OS Logging Payload](https://github.com/j-fischer/rflib/blob/master/screenshots/OmniStudio_OS_Logging_Payload.png)
 
 ## Application Events Logging
 
@@ -63,7 +63,7 @@ To send out an Application Event, follow below steps:
 4. Set the "Invoke Method" to `Fire and Forget`
 5. Set the Remote Class to `rflib_OmniStudioRemoteActions` and the Remote Method to `LogApplicationEvent`
 
-![OmniStudio OS App Event Properties](https://github.com/j-fischer/rflib/blob/master/screenshots/OmniSudio_OS_AppEvent_Properties.png)
+![OmniStudio OS App Event Properties](https://github.com/j-fischer/rflib/blob/master/screenshots/OmniStudio_OS_AppEvent_Properties.png)
 
 6. Add Extra Payload:
  * `context`: The common name for the log message, i.e. the name of the OmniScript. 
@@ -72,7 +72,7 @@ To send out an Application Event, follow below steps:
 
 It is recommended to also check the `Send Only Extra Payload` checkbox. 
 
-![OmniStudio OS App Event Payload](https://github.com/j-fischer/rflib/blob/master/screenshots/OmniSudio_OS_AppEvent_Payload.png)
+![OmniStudio OS App Event Payload](https://github.com/j-fischer/rflib/blob/master/screenshots/OmniStudio_OS_AppEvent_Payload.png)
 
 ## Best Practices
 
