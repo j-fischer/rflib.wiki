@@ -8,13 +8,84 @@ RFLIB Logging can be used in Salesforce OmniStudio's OmniScript and Integration 
 
 OmniStudio is provided by Salesforce in several packages using different namespaces. Due to this, RFLIB does not include its Remote Action Apex class within the package. Instead, you need to manually create the `rflib_OmniStudioRemoteActions` and `rflib_OmniStudioRemoteActionsTest` classes provided below. Be sure to replace the placeholder namespace "NS" in `rflib_OmniStudioRemoteActions` with the actual namespace of your installed package, such as "omnistudio" or "vlocity_ins." For guidance on finding your namespace, refer to the Salesforce help page [here](https://help.salesforce.com/s/articleView?id=sf.os_viewing_the_namespace_and_version_of_the_omnistudio_vlocity_package.htm&type=5).
 
-## Logging in Integration Procedures
+## Logging in Integration Procedures (IP)
 
-**Content coming soon.**
+Integration Procedures (IP) are the interface between guided experiences and your data. And since data is often at the center of any issues, it is critical to get insights into what is happening within your IPs during production. This is where RFLIB comes in, you can configure Remote Actions to send log messages to the framework. And since RFLIB maintains state within the transaction, anything that happens within the transaction of an IP will be logged. It is highly recommended to treat an IP like code, and log the input parameters, every path, and most importantly any errors. 
 
-## Logging in OmniScripts
+To create a log message within an IP, follow the steps below: 
 
-**Content coming soon.**
+1. Drag the `Remote Action` component into the Integration Procedure structure
+2. Give it a name, i.e. "Log Invocation"
+3. Set the Remote Class to `rflib_OmniStudioRemoteActions` and the Remote Method to `LogMessage`
+4. Add Additional Input:
+ * `context`: The common name for the log message that makes it easier to filter for in the dashboard. 
+ * `level`: The log level such as DEBUG, INFO, WARN, ERROR, or FATAL.
+ * `message`: The actual log message, which can include expressions.
+
+It is recommended to also check the `Send Only Additional Input` checkbox. 
+
+![OmniStudio IP Logging](https://github.com/j-fischer/rflib/blob/master/screenshots/OmniSudio_IP_Logging.png)
+
+Using this approach with honor all `Logger Settings` configuration values that the framework comes with and set all automatically populated values on the log messages. 
+
+## Logging in OmniScripts (OS)
+
+Similar to integration procedures, you can log messages from OmniScripts (OS). However, at this time, every configured Remote Action will only log the configured message, not the stack. It is therefore critical to include as much state of the OmniScript as possible in the message to make the single message more meaningful. 
+
+To add a log message to your script, follow the steps below:
+
+1. Select the "Build" tab.
+2. Drag the "Remote Action" component into your script layout. 
+3. Give it a name, i.e. "Log Invocation"
+4. Set the "Invoke Method" to `Fire and Forget`
+5. Set the Remote Class to `rflib_OmniStudioRemoteActions` and the Remote Method to `LogMessage`
+
+![OmniStudio IP Logging](https://github.com/j-fischer/rflib/blob/master/screenshots/OmniSudio_OS_Logging_Properties.png)
+
+6. Add Extra Payload:
+ * `context`: The common name for the log message, i.e. the name of the OmniScript. 
+ * `level`: The log level such as DEBUG, INFO, WARN, ERROR, or FATAL.
+ * `message`: The actual log message, which can include expressions.
+
+It is recommended to also check the `Send Only Extra Payload` checkbox. 
+
+![OmniStudio IP Logging](https://github.com/j-fischer/rflib/blob/master/screenshots/OmniSudio_OS_Logging_Payload.png)
+
+## Application Events Logging
+
+Application Events can be logged in OmniScript and in Integration Procedures using the Remote Action component. Keep in mind that those are less for investigations, but meant to be used for creating business insights. For example, issue an Application Event at the beginning of an OmniScript and at the end to determine how many times users started the OS but did not finish it. Application Events for errors is also a good option to make it easier to tracking purposes within the Application Event Dashboard. 
+
+To send out an Application Event, follow below steps: 
+
+1. Select the "Build" tab.
+2. Drag the "Remote Action" component into your script layout. 
+3. Give it a name, i.e. "My OS Start"
+4. Set the "Invoke Method" to `Fire and Forget`
+5. Set the Remote Class to `rflib_OmniStudioRemoteActions` and the Remote Method to `LogApplicationEvent`
+
+![OmniStudio IP Logging](https://github.com/j-fischer/rflib/blob/master/screenshots/OmniSudio_OS_AppEvent_Properties.png)
+
+6. Add Extra Payload:
+ * `context`: The common name for the log message, i.e. the name of the OmniScript. 
+ * `level`: The log level such as DEBUG, INFO, WARN, ERROR, or FATAL.
+ * `message`: The actual log message, which can include expressions.
+
+It is recommended to also check the `Send Only Extra Payload` checkbox. 
+
+![OmniStudio IP Logging](https://github.com/j-fischer/rflib/blob/master/screenshots/OmniSudio_OS_AppEvent_Payload.png)
+
+## Best Practices
+
+The following bullets represent my thoughts on how to use RFLIB in OmniStudio. These are just suggestions and I would love to hear more ideas on how to better use the framework. Here are my thoughts:
+
+* In OmniScripts, add an Application Event for the start and the finish of the script. This applies to sub script representing full processes as well
+* In OmniScripts, add an Application Event before any steps displaying error pages
+* In OmniScripts, log an ERROR message before any steps displaying error pages
+* In Integration Procedures, log inputs specifically when coming from OmniScript at INFO level
+* In Integration Procedures, log every condition path using the INFO level
+* In Integration Procedures, log the result before returning it to the client
+* In Integration Procedures, use try-catch in Integration Procedures and log ERROR messages within the catch block
+* In Integration Procedures, use Application Events sparingly. If the IP returns data to an OS, it would be more valuable to log the Application Event on the OS side if needed. 
 
 ## RFLIB Classes
 
