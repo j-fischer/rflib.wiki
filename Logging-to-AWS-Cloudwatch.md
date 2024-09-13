@@ -95,8 +95,6 @@ Salesforce will authenticate API requests using **Named Credentials**. You have 
 1. **IAM RolesAnywhere** (Recommended, Secure, More Complex, More Expensive)
 2. **STS Access Key and Secret** (Simpler, Less Secure)
 
----
-
 ### Option 1: IAM RolesAnywhere
 
 1. **Generate a CSR**:
@@ -116,8 +114,6 @@ Salesforce will authenticate API requests using **Named Credentials**. You have 
 5. **Create Named Credentials in Salesforce**:
    - Create an **External Credential** using **AWS Signature Version 4**.
    - Link the **IAM Role** and attach the signed certificate for secure authentication.
-
----
 
 ### Option 2: STS Access Key and Secret
 
