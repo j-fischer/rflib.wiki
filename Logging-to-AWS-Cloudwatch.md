@@ -117,10 +117,18 @@ Salesforce will authenticate API requests using **Named Credentials**. You have 
 
 ### Option 2: STS Access Key and Secret
 
-1. **Create an IAM User**:
-   - Set up an **IAM User** in AWS with programmatic access.
-   - Grant permissions for invoking Lambda and interacting with API Gateway. Simply assign the `ApiExecutionRole` policy that was created by the Cloudformation template.
+### Setting Up STS Access Key and Secret for API Gateway Integration
 
-2. **Create Named Credentials in Salesforce**:
-   - Configure Salesforce to use **AWS Signature Version 4**.
-   - Enter the **Access Key** and **Secret** from the IAM User. No certificate setup is required for this option.
+1. **Create an IAM User:**
+   - Go to the **AWS IAM Console** and select **Add User**.
+   - Name the user and choose **Programmatic access**.
+   - Assign the necessary permissions for invoking Lambda (`lambda:InvokeFunction`) and interacting with API Gateway (`execute-api:Invoke`).
+   - Download the **Access Key** and **Secret Key** for this user.
+
+2. **Create External Credential in Salesforce:**
+   - In Salesforce, navigate to **External Credentials** and click **New External Credential**.
+   - Enter a label (e.g., `AWSLambdaExternalCredential`).
+   - Select **AWS Signature Version 4** as the Authentication Protocol.
+   - Input the **Access Key** and **Secret Key** generated from AWS.
+   - Specify the AWS region (e.g., `us-west-2`).
+   - Define the **Principal** that maps the credential to the IAM user (either a Named Principal or for multiple users).
