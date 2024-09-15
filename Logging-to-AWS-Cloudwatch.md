@@ -131,9 +131,11 @@ Salesforce will authenticate API requests using **Named Credentials**. You have 
 2. **Create External Credential in Salesforce:**
    - In Salesforce, navigate to **External Credentials** and click **New External Credential**.
    - Enter a label (e.g., `AWSLambdaExternalCredential`).
-   - Select **AWS Signature Version 4** as the Authentication Protocol.
+   - Enter `execute-api` as **Service**..
+   - Select `AWS Signature Version 4` as the Authentication Protocol.
    - Input the **Access Key** and **Secret Key** generated from AWS.
    - Specify the AWS region (e.g., `us-west-2`).
+   - Enter `403` as the **Additional Status Codes for Token Refresh**.
 
 ![alt text](https://github.com/j-fischer/rflib/blob/master/screenshots/HttpCallout_NewExternalCredentials.png 'New External Credentials using STS AccessKey')
 
