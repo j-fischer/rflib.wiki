@@ -77,7 +77,7 @@ Once your AWS Lambda function is deployed, the next step is to create an EventBr
 6. **Create the Rule**:
     - After configuring the event pattern and selecting the Lambda target, click **Create** to save the rule.
 
-Once the rule is created, Salesforce events that match the pattern will trigger your Lambda function.
+Once the rule is created, Salesforce events that match the pattern will trigger your Lambda function. See the [Salesforce Documentation](https://help.salesforce.com/s/articleView?id=sf.ev_relay_verify_connection.htm&type=5) for more details about the rule setup.
 
 ### API Gateway-Based Logging
 
