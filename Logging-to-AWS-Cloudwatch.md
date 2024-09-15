@@ -81,8 +81,6 @@ Once the rule is created, Salesforce events that match the pattern will trigger 
 
 ### API Gateway-Based Logging
 
-### API Gateway Setup Instructions
-
 #### Step 1: Setting Up API Gateway
 In the AWS Console, set up **API Gateway**, **Lambda function** and security rules using this Cloudformation template.
 
@@ -113,11 +111,16 @@ Salesforce will authenticate API requests using **Named Credentials**. You have 
 
 5. **Create Named Credentials in Salesforce**:
    - Create an **External Credential** using **AWS Signature Version 4**.
-   - Link the **IAM Role** and attach the signed certificate for secure authentication.
+   - Attach the signed certificate for secure authentication.
+
+6. **Create a Principal**:
+   - Under the External Credentials, create a new **Principal**.
+   - Provide a name, i.e. `RFLIB_PRINCIPAL`.
+   - Input the ARN for the IAM Role created in Step 4.
+
+![alt text](https://github.com/j-fischer/rflib/blob/master/screenshots/HttpCallout_NewPrincipal.png 'New Principal for RolesAnywhere')
 
 ### Option 2: STS Access Key and Secret
-
-### Setting Up STS Access Key and Secret for API Gateway Integration
 
 1. **Create an IAM User:**
    - Go to the **AWS IAM Console** and select **Add User**.
@@ -131,4 +134,24 @@ Salesforce will authenticate API requests using **Named Credentials**. You have 
    - Select **AWS Signature Version 4** as the Authentication Protocol.
    - Input the **Access Key** and **Secret Key** generated from AWS.
    - Specify the AWS region (e.g., `us-west-2`).
-   - Define the **Principal** that maps the credential to the IAM user (either a Named Principal or for multiple users).
+
+![alt text](https://github.com/j-fischer/rflib/blob/master/screenshots/HttpCallout_NewExternalCredentials.png 'New External Credentials using STS AccessKey')
+
+3. **Create Named Credential in Salesforce:**
+   - Navigate to **Named Credentials** in Salesforce Setup and click **New Named Credential**.
+   - Enter a **Label** for the Named Credential (e.g., `AWSLambdaNamedCredential`).
+   - In the **URL** field, specify the base URL of the AWS API Gateway (e.g., `https://<api_id>.execute-api.<region>.amazonaws.com/prod`).
+   - Under **External Credential**, select the **External Credential** created earlier.
+   - Enable the toggle for **Enabled for Callouts** and check the checkbox for **Generate Authorization Header**.
+   - Click **Save** to finalize the creation of the Named Credential.
+
+![alt text](https://github.com/j-fischer/rflib/blob/master/screenshots/HttpCallout_NewNamedCredentials.png 'New Named Credentials using STS AccessKey')
+
+### Provide Access to Named Credentials Through Permission Set
+
+The final step is to create a Permission Set granting access to the Named and External Credentials (make sure to select both). The Permission Set needs to be assigned to any user requiring access to the API Gateway. 
+
+![alt text](https://github.com/j-fischer/rflib/blob/master/screenshots/HttpCallout_NewPermSet.png 'Create New Permission Set')
+
+![alt text](https://github.com/j-fischer/rflib/blob/master/screenshots/HttpCallout_PermSet_ExternalCredAccess.png 'Assign External Credentials to Permission Set')
+
