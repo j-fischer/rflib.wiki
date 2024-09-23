@@ -406,7 +406,16 @@ Salesforce will authenticate API requests using **Named Credentials**. You have 
 
    ![Assign External Credentials to Permission Set](https://github.com/j-fischer/rflib/blob/master/screenshots/HttpCallout_PermSet_ExternalCredAccess.png 'Assign External Credentials to Permission Set')
 
-## Final Steps
+#### Step 3: Configure the Logger Settings
+
+In Salesforce, go to **Setup** > **Custom Settings**, and complete the following steps:
+
+   - Click on the **Manage** link next to "Logger Settings".
+   - Click the **Edit** button to change the Default Organization Level Values.
+   - Update the value of the **HTTP Callout Log Level** to either "INFO", "WARN", "ERROR", or "FATAL". Note that the logging level should be the same or higher thank the **Log Event Reporting Level**. Log Events must match both configured levels to be sent out. 
+   - Click on the **Save** button to activate the new settings. 
+
+## You are done, what's next?
 
 - **Test the Integration**:
 
