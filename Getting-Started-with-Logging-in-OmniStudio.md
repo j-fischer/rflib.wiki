@@ -24,6 +24,12 @@ It is recommended to also check the `Send Only Additional Input` checkbox.
 
 Using this approach with honor all `Logger Settings` configuration values that the framework comes with and set all automatically populated values on the log messages. 
 
+### Logging in IP TryCatchBlock
+
+When using a `TryCatchBlock` in Integration Procedures, you can log the error but not provide any arguments to the logger. Use the `LogFailure` method in this case, which will create an `ERROR` log message and handle the input provided by OmniStudio properly. The screenshot below shows the proper setup. 
+
+![OmniStudio IP TryCatchBlock](https://github.com/j-fischer/rflib/blob/master/screenshots/OmniStudio_IP_TryCatchBlock.png)
+
 ## Logging in OmniScripts (OS)
 
 Similar to integration procedures, you can log messages from OmniScripts (OS). However, at this time, every configured Remote Action will only log the configured message, not the stack. It is therefore critical to include as much state of the OmniScript as possible in the message to make the single message more meaningful. 
