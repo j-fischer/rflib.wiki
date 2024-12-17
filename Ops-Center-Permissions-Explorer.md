@@ -46,7 +46,7 @@ Just like the standard modes, it is possible to export the user's permission. Ho
 
 ## Apex Cursor (beta) Support (RFLIB 7.0 or later)
 
-Starting with RFLIB 7.0, the Ops-Center Permissions Explorer leverages the Apex Cursor feature **(beta)** to improve performance and reduce complexity when working with larger orgs. The Apex Cursor allows querying and paginating through large datasets more efficiently, eliminating the need for complex query logic or handling governor limits. This ensures a smoother experience when exploring permissions in large environments.
+Starting with RFLIB 7.0, the Ops-Center Permissions Explorer leverages the Apex Cursor feature **(beta)** to improve performance and reduce complexity when working with larger orgs. The Apex Cursor allows querying and paginating through large datasets (50,000+ records) more efficiently, eliminating the need for complex query logic or handling governor limits. This ensures a smoother experience when exploring permissions in large environments.
 
 For more details on the Apex Cursor feature, refer to the [official Salesforce documentation](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_cursors.htm).
 
