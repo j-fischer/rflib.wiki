@@ -44,7 +44,13 @@ When searching for the permissions of specific users, there is a slightly differ
 
 Just like the standard modes, it is possible to export the user's permission. However, the file name will only contain the user's Salesforce record ID, not the name. Last, one can change the number of records to be displayed on the page.  
 
-## Enabling the REST API Query Mode
+## Apex Cursor (beta) Support (RFLIB 7.0 or later)
+
+Starting with RFLIB 7.0, the Ops-Center Permissions Explorer leverages the Apex Cursor feature **(beta)** to improve performance and reduce complexity when working with larger orgs. The Apex Cursor allows querying and paginating through large datasets more efficiently, eliminating the need for complex query logic or handling governor limits. This ensures a smoother experience when exploring permissions in large environments.
+
+For more details on the Apex Cursor feature, refer to the [official Salesforce documentation](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_cursors.htm).
+
+## Enabling the REST API Query Mode (RFLIB 6.x and earlier)
 
 To retrieve more than 50,000 records, the LWC user session must be granted access to the Salesforce REST API, which it does not have by default. To successfully call the REST API from the Apex controller, a Connected App, Authentication Provider and Named Credentials must be configured. The following list describes this set up in details. 
 

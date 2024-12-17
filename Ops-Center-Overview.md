@@ -26,5 +26,5 @@ The Ops Center serves as the central hub for monitoring and managing RFLIB's ope
 ## Related Pages
 
 - [Management Console](Ops-Center-Management-Console.md)
-- [Ops Center Logging Dashboard](Ops-Center-Logging-Dashboard.md)
-- [Ops Center Permissions Explorer](Ops-Center-Permissions-Explorer.md)
+- [Logging Dashboard](Ops-Center-Logging-Dashboard.md)
+- [Permissions Explorer](Ops-Center-Permissions-Explorer.md)
