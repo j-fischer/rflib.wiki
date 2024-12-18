@@ -1,5 +1,3 @@
-# Management Console
-
 The Management Console provides a centralized interface to manage operational settings and features for the Ops Center. It enhances the user experience by enabling efficient configuration and monitoring of RFLIB's components.
 
 ## Features
@@ -20,7 +18,7 @@ To access the Management Console, assign the `Ops Center Admin` Permission Set t
 1. **Users Who Do Not Have Client Logging Enabled**: Displays a list of users who currently do not have client-side logging enabled, including their email, phone, and profile information. This permission set should be assigned to all users. 
 2. **Users Who Have Ops Center Access**: Lists users with access to the Ops Center. This section allows reviewing users with their associated profiles and contact details.
 3. **Ops Center Public Group Manager**: Provides functionality to add or manage public group users for Ops Center-related activities. You can search for and add users. All Ops Center users that are not System Administrators should be assigned to this group in order to get access to the App Event Dashboard.
-4. **Job Status for RFLIB Application Event Archiver**: Displays the status of the Application Event Archiver job, including next run time, CRON expression, and class name. This section also allows you to delete/(re)schedule the job. See [Getting Started with Application Events](Getting-Started-with-Logging.md) for more details.
+4. **Job Status for RFLIB Application Event Archiver**: Displays the status of the Application Event Archiver job, including next run time, CRON expression, and class name. This section also allows you to delete/(re)schedule the job. See [Getting Started with Application Events](Getting-Started-with-Logging) for more details.
 5. **Event Usage Metrics**: 
    - **Hourly Published Platform Events**: Displays the count of published platform events out of the hourly limit.
    - **Daily Streaming API Events**: Tracks usage of streaming API events within the daily limit.
@@ -46,4 +44,4 @@ Please note that all components are build generically, meaning that you can add 
 
 ---
 
-For further details, refer to [Ops Center Overview](Ops-Center-Overview.md).
+For further details, refer to [Ops Center Overview](Ops-Center-Overview).

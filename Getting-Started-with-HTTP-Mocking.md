@@ -1,5 +1,3 @@
-## Getting Started with HTTP Mocking in RFLIB
-
 ### Overview
 RFLIB's HTTP Mocking Framework provides a powerful and flexible way to simulate HTTP responses in Salesforce, allowing developers to test integrations without actual external systems. This is especially beneficial in isolated development and training environments or when the actual endpoint is under development.
 

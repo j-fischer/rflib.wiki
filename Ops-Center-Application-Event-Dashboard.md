@@ -19,7 +19,7 @@ log-<LEVEL>-<CONTEXT>
 
 1. **System Admins**: Automatically have access.
 2. **Non-System Admins**:  
-   - Must be added to the **Ops Center Public Group** to view the dashboard. This can be done in the [Management Console](Ops-Center-Management-Console.md).  
+   - Must be added to the **Ops Center Public Group** to view the dashboard. This can be done in the [Management Console](Ops-Center-Management-Console).  
    - Reach out to your administrator to enable access if needed.
 
 ---
@@ -30,7 +30,6 @@ log-<LEVEL>-<CONTEXT>
 
 #### **Refresh Button**  
 ![Refresh Button Highlighted](https://github.com/j-fischer/rflib/blob/master/screenshots/Application_Event_Dashboard_Part_1.png)  
-*Figure 1: Location of the Refresh button.*  
 
 The **Refresh** button retrieves the latest snapshot of data.  
 > The dashboard **does not auto-refresh**, so you must click this button to see updated event statistics.
@@ -39,7 +38,6 @@ The **Refresh** button retrieves the latest snapshot of data.
 
 #### **Interactive Charts**  
 ![Application Events Weekly View](https://github.com/j-fischer/rflib/blob/master/screenshots/Application_Event_Dashboard_Part_2.png)  
-*Figure 2: Weekly and daily event bar charts.*
 
 The dashboard provides visual breakdowns of:  
 - **Application Events Names by Week**: Displays event counts over 52 weeks.  
@@ -62,9 +60,3 @@ The dashboard provides visual breakdowns of:
 ## 5. **Conclusion**
 
 By using the Application Event Dashboard, you can monitor critical log events and access detailed insights with just a few clicks. Remember to refresh the dashboard regularly and leverage the **bar-click feature** to investigate specific events.
-
-For reference, Figures 1 and 2 demonstrate the key functionality of the dashboard.
-
---- 
-
-This guide combines your provided images and focuses on critical features like refreshing data and interacting with bar charts for detailed event insights.

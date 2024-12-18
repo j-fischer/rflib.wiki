@@ -1,5 +1,3 @@
-**The settings described on this page apply to RFLIB version 2.6 or later**
-
 ## Purpose
 
 Many times when investigating issues, object or field level access can play a role in the root cause analysis. It is relatively easy to find out what permission sets and profiles a user belongs to, but cumbersome to identify what the permissions for relevant objects and fields are. With the Permission Explorer, users can easily review and filter permissions for all profile and permission sets. 

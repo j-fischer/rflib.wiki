@@ -1,12 +1,10 @@
-# Ops Center Overview
-
 The Ops Center serves as the central hub for monitoring and managing RFLIB's operational features. It integrates critical tools that streamline debugging, event tracking, and system monitoring.
 
 ## Key Components
 
 1. **Log Monitor**: Provides a visual overview of log events, including real-time monitoring and filtering options.
 2. **Application Event Dashboard**: Provides a visual overview of application events, allowing to easily review trends in your Salesforce org.
-3. **Logger Settings**: An easy way to manage all Logger Settings right within the Ops Center. See the (Logger Settings)[Logger-Settings.md] for more details.
+3. **Logger Settings**: An easy way to manage all Logger Settings right within the Ops Center. See the (Logger Settings)[Logger-Settings] for more details.
 4. **Permissions Explorer**: Helps administrators explore permissions effectively, validating proper access control.
 5. **Management Console**: Centralizes operational settings such as access validation, event archiving, and system metrics monitoring.
 
@@ -25,6 +23,6 @@ The Ops Center serves as the central hub for monitoring and managing RFLIB's ope
 
 ## Related Pages
 
-- [Management Console](Ops-Center-Management-Console.md)
-- [Logging Dashboard](Ops-Center-Logging-Dashboard.md)
-- [Permissions Explorer](Ops-Center-Permissions-Explorer.md)
+- [Management Console](Ops-Center-Management-Console)
+- [Logging Dashboard](Ops-Center-Logging-Dashboard)
+- [Permissions Explorer](Ops-Center-Permissions-Explorer)

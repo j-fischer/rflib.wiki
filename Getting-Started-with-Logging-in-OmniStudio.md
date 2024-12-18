@@ -1,6 +1,3 @@
-# Getting Started with Logging in OmniStudio
-
-## Overview
 
 RFLIB Logging can be used in Salesforce OmniStudio's OmniScript and Integration Procedures. This enables continuous monitoring and troubleshooting of these tools in production environments, 24/7.
 
