@@ -1,39 +1,39 @@
 # Overview
-- [Home](https://github.com/j-fischer/rflib/wiki/Home.md)
-- [Getting Started with RFLIB](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-RFLIB.md)
+- [Home](Home)
+- [Getting Started with RFLIB](Getting-Started-with-RFLIB)
 
 ## Logging
-- [Getting Started with Logging](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Logging.md)
-- [Logger Settings](https://github.com/j-fischer/rflib/wiki/Logger-Settings.md)
-- [Using the Log Timer](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-the-Log-Timer.md)
-- [Logging to AWS CloudWatch](https://github.com/j-fischer/rflib/wiki/Logging-to-AWS-CloudWatch.md)
-- [Masking Log Messages](https://github.com/j-fischer/rflib/wiki/Masking-Log-Messages.md)
-- [Log Archive](https://github.com/j-fischer/rflib/wiki/Log-Archive.md)
+- [Getting Started with Logging](Getting-Started-with-Logging)
+- [Logger Settings](Logger-Settings)
+- [Using the Log Timer](Getting-Started-with-the-Log-Timer)
+- [Logging to AWS CloudWatch](Logging-to-AWS-CloudWatch)
+- [Masking Log Messages](Masking-Log-Messages)
+- [Log Archive](Log-Archive)
 
 ## Ops Center
-- [Overview](https://github.com/j-fischer/rflib/wiki/Ops-Center-Overview.md)
-- [Logging Dashboard](https://github.com/j-fischer/rflib/wiki/Ops-Center-Logging-Dashboard.md)
-- [Management Console](https://github.com/j-fischer/rflib/wiki/Ops-Center-Management-Console.md)
-- [Permissions Explorer](https://github.com/j-fischer/rflib/wiki/Ops-Center-Permissions-Explorer.md)
-- [Application Event Dashboard](https://github.com/j-fischer/rflib/wiki/Ops-Center-Application-Event-Dashboard.md)
+- [Overview](Ops-Center-Overview)
+- [Logging Dashboard](Ops-Center-Logging-Dashboard)
+- [Management Console](Ops-Center-Management-Console)
+- [Permissions Explorer](Ops-Center-Permissions-Explorer)
+- [Application Event Dashboard](Ops-Center-Application-Event-Dashboard)
 
 ## Debugging and Monitoring
-- [Outbound Callouts including the Trace ID](https://github.com/j-fischer/rflib/wiki/Outbound-Callouts-including-the-Trace-ID.md)
+- [Outbound Callouts including the Trace ID](Outbound-Callouts-including-the-Trace-ID)
 
 ## Advanced Features
-- [Getting Started with Application Events](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Application-Events.md)
-- [Feature Switches](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Feature-Switches.md)
-- [Retryable Actions](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Retryable-Actions.md)
-- [Using RFLIB in a Managed Package](https://github.com/j-fischer/rflib/wiki/Using-RFLIB-in-a-Managed-Package.md)
+- [Getting Started with Application Events](Getting-Started-with-Application-Events)
+- [Feature Switches](Getting-Started-with-Feature-Switches)
+- [Retryable Actions](Getting-Started-with-Retryable-Actions)
+- [Using RFLIB in a Managed Package](Using-RFLIB-in-a-Managed-Package)
 
 ## Frameworks
-- [Getting Started with the Trigger Framework](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-the-Trigger-Framework.md)
+- [Getting Started with the Trigger Framework](Getting-Started-with-the-Trigger-Framework)
 
 ## HTTP Mocking
-- [Getting Started with HTTP Mocking](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-HTTP-Mocking.md)
+- [Getting Started with HTTP Mocking](Getting-Started-with-HTTP-Mocking)
 
 ## Integrations
-- [Getting Started with Salesforce Functions](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Salesforce-Functions.md)
+- [Getting Started with Salesforce Functions](Getting-Started-with-Salesforce-Functions)
 
 ## Configuration and Global Settings
-- [Global Config Settings](https://github.com/j-fischer/rflib/wiki/Global-Config-Settings.md)
+- [Global Config Settings](Global-Config-Settings)
