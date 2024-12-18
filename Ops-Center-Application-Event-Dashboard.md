@@ -1,9 +1,3 @@
-Here’s the revised guide incorporating the correct images:
-
----
-
-# Application Event Dashboard Guide
-
 The **RFLIB Application Event Dashboard** provides a centralized view of log events, allowing you to monitor, analyze, and drill into specific event data. This guide explains key features of the dashboard and how to interact with it effectively.
 
 ---

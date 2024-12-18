@@ -5,10 +5,12 @@
 ## Logging
 - [Getting Started with Logging](Getting-Started-with-Logging)
 - [Logger Settings](Logger-Settings)
-- [Using the Log Timer](Getting-Started-with-the-Log-Timer)
-- [Logging to AWS CloudWatch](Logging-to-AWS-CloudWatch)
-- [Masking Log Messages](Masking-Log-Messages)
 - [Log Archive](Log-Archive)
+- [Using Log Aggregation](Getting-Started-with-Log-Aggregation)
+- [Using the Log Timer](Getting-Started-with-the-Log-Timer)
+- [Masking Log Messages](Masking-Log-Messages)
+- [Logging in OmniStudio](Getting-Started-with-Logging-in-OmniStudio)
+- [Logging to AWS CloudWatch](Logging-to-AWS-CloudWatch)
 
 ## Ops Center
 - [Overview](Ops-Center-Overview)
