@@ -13,8 +13,9 @@
 ## Ops Center
 - [Overview](Ops-Center-Overview.md)
 - [Logging Dashboard](Ops-Center-Logging-Dashboard.md)
-- [Permissions Explorer](Ops-Center-Permissions-Explorer.md)
 - [Management Console](Ops-Center-Management-Console.md)
+- [Permissions Explorer](Ops-Center-Permissions-Explorer.md)
+- [Application Event Dashboard](Ops-Center-Application-Event-Dashboard.md)
 
 ## Debugging and Monitoring
 - [Outbound Callouts including the Trace ID](Outbound-Callouts-including-the-Trace-ID.md)
