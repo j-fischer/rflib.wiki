@@ -1,6 +1,5 @@
 # Overview
 - [Home](Home)
-- [Getting Started with RFLIB](Getting-Started-with-RFLIB)
 
 ## Logging
 - [Getting Started with Logging](Getting-Started-with-Logging)
