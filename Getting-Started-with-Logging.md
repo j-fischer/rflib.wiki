@@ -150,3 +150,21 @@ Logging is a bit of an art. There is not right or wrong way, so anything describ
 -   Reduce log statements by using the formatting feature to easily print multiple variables in a single statement
 -   Use `rflib_HttpRequest` instead of the Apex platform class, this can save hours of debugging integration issues
 -   Avoid using batched logging unless it is absolutely necessary. It adds complexity to the code that should not be necessary since Salesforce released dedicated Governor limits for Platform Events
+
+### Using the RFLIB Plugin for Salesforce CLI
+
+The **RFLIB Plugin for Salesforce CLI** simplifies logging integration by automating the process of instrumenting your Salesforce codebase with RFLIB's logging framework. It supports Apex classes, Lightning Web Components (LWC), and Aura components, ensuring consistency and saving time during the setup.
+
+#### Key Features
+- Automatically adds logging statements for method entries, parameter values, and error handling.
+- Supports preview mode (`dry-run`) to review changes before applying them.
+- Options to format code using Prettier for consistent styling.
+- Allows selective integration, skipping conditional structures like `if/else`.
+
+#### Installation
+Run the following command to install the plugin:
+```bash
+sf plugins install rflib-plugin
+```
+
+For a detailed guide on installation and commands, see the [RFLIB Plugin for Salesforce CLI](RFLIB-Plugin-for-Salesforce-CLI) page.

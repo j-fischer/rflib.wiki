@@ -10,6 +10,7 @@
 - [Masking Log Messages](Masking-Log-Messages)
 - [Logging in OmniStudio](Getting-Started-with-Logging-in-OmniStudio)
 - [Logging to AWS CloudWatch](Logging-to-AWS-CloudWatch)
+- [RFLIB CLI Plugin](RFLIB-Plugin-for-Salesforce-CLI)
 
 ## Ops Center
 - [Overview](Ops-Center-Overview)
