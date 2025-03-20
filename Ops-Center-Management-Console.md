@@ -18,13 +18,22 @@ To access the Management Console, assign the `Ops Center Admin` Permission Set t
 1. **Users Who Do Not Have Client Logging Enabled**: Displays a list of users who currently do not have client-side logging enabled, including their email, phone, and profile information. This permission set should be assigned to all users. 
 2. **Users Who Have Ops Center Access**: Lists users with access to the Ops Center. This section allows reviewing users with their associated profiles and contact details.
 3. **Ops Center Public Group Manager**: Provides functionality to add or manage public group users for Ops Center-related activities. You can search for and add users. All Ops Center users that are not System Administrators should be assigned to this group in order to get access to the App Event Dashboard.
-4. **Job Status for RFLIB Application Event Archiver**: Displays the status of the Application Event Archiver job, including next run time, CRON expression, and class name. This section also allows you to delete/(re)schedule the job. See [Getting Started with Application Events](Getting-Started-with-Logging) for more details.
+4. **Job Status for RFLIB Scheduled Jobs**: Displays the status of the Scheduled jobs, including next run time, CRON expression, and class name. This section also allows you to delete/(re)schedule the job. RFLIB's Jobs are:
+   - **Application Event Archiver**: Archive application events by storing them in the Big Object.
+   - **Application Event Archive Cleanup**: Delete records from the Application Events Archive Big Object. 
+   - **Log Event Archive Cleanup**: Delete records from the Log Event Archive Big Object.
+   - See [Getting Started with Application Events](Getting-Started-with-Logging) and the [Log Event Archive](Log-Archive) for more details.
+
 5. **Event Usage Metrics**: 
    - **Hourly Published Platform Events**: Displays the count of published platform events out of the hourly limit.
    - **Daily Streaming API Events**: Tracks usage of streaming API events within the daily limit.
    - **Streaming API Concurrent Clients**: Monitors concurrent client connections for the streaming API.
    - **Daily API Requests**: Displays daily API requests out of the allocated limit.
    - **Single Emails**: Shows usage of single emails out of the total allowed quota.
+6. **Big Object Counter**: Displays the number of records currently stored in the big objects. Does not auto-update, must be refreshed manually.
+
+![Big Object Counter](https://github.com/j-fischer/rflib/blob/master/screenshots/Management_Console_Big_Object_Counter.png "Management Console Big Object Counter")
+
 
 ## Autoproc Permission Set Manager
 
