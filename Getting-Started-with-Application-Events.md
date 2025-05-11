@@ -62,3 +62,18 @@ In Flow Builder, add an `Action` element to your Flow. When the New Action modal
 ### Application Events in Salesforce Functions
 
 To use Application Events in Salesforce Functions, check out the [SF Function Wiki Page](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Salesforce-Functions).
+
+### Masking and Truncating Additional Information
+
+To enhance security and ensure compliance with field limits, Application Events now support masking and truncating the `Additional_Details__c` field. This feature prevents accidental exposure of sensitive information, such as Personally Identifiable Information (PII), and ensures that payloads do not exceed the fields limit of 32,768 characters.
+
+#### How to Enable Masking
+
+1. **Global Setting**:  
+   Enable the `App_Event_Masking_Enabled` setting in `rflib_GlobalSettings`. By default, this setting is disabled (`false`). When enabled, masking is applied to the `Additional_Details__c` field.
+
+2. **Masking Rules**:  
+   Active masking rules are applied using the existing masking framework. For more details on configuring masking rules, refer to the [Masking Log Messages](https://github.com/j-fischer/rflib/wiki//Masking-Log-Messages) page.
+
+3. **Truncation**:  
+   The `Additional_Details__c` field is automatically truncated to the maximum size of 32,768 characters to ensure compliance with Big Object limits.
