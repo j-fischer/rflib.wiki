@@ -10,14 +10,23 @@
 
    ---
 
-   ## Setup Instructions
-
-   There is no direct dependency between the RFLIB package and Pharos packages. However, for the integration to work, the Pharos base package must be installed in the Salesforce org. 
+   ## Pharos Installation
 
    > This integration has been tested with Pharos version 1.45 or higher. While it may work with earlier versions, we recommend using at least this version to ensure all features function correctly.
 
+   After installing Pharos, make sure to:
+
+   1. Complete the Setup Instructions for your Salesforce Org.
+   2. Complete the Triton Setup Instructions.
+
+   See the [Pharos Support Portal](https://support.pharos.ai/hc/en-us) for more information.
+
+   ## RFLIB-PHAROS Setup Instructions
+
+   There is no direct dependency between the RFLIB package and Pharos packages. However, for the integration to work, the Pharos base package must be installed in the Salesforce org. 
+
    1. **Installation**
-      - Install the RFLIB package version 9.4 or later.
+      - Install the RFLIB package version 10.0 or later.
       - Install the RFLIB-PHAROS package version 1.0 or later.
       - *Optional: Run `new rflib_PharosPostInstallHandler().createDefaultSettings();` in anonymous Apex either in the Salesforce IDE or using the SFDX CLI.*
    
@@ -47,17 +56,21 @@
 
    ## Screenshots
 
+   ### Pharos Setup After Completion
+
+   ![Pharos Setup](https://github.com/j-fischer/rflib/blob/master/screenshots/Pharos_Setup.png "Pharos Logger Setting")
+
    ### Logger Settings Screen
 
-   ![Management Console Overview](https://github.com/j-fischer/rflib/blob/master/screenshots/Pharos_Logger_Setting.png "Pharos Logger Setting")
+   ![Pharos Logger Setting](https://github.com/j-fischer/rflib/blob/master/screenshots/Pharos_Logger_Setting.png "Pharos Logger Setting")
    
    ### Default Post-Processing Settings After Installation
 
-   ![Management Console Overview](https://github.com/j-fischer/rflib/blob/master/screenshots/Pharos_Post_Processing_Settings.png "Pharos Post Processing Settings")
+   ![ManagePharos Post Processing Settings](https://github.com/j-fischer/rflib/blob/master/screenshots/Pharos_Post_Processing_Settings.png "Pharos Post Processing Settings")
 
    ### Pharos Field Mappings
 
-   ![Management Console Overview](https://github.com/j-fischer/rflib/blob/master/screenshots/Pharos_Field_Mappings.png "Pharos Field Mappings")
+   ![Pharos Field Mappings](https://github.com/j-fischer/rflib/blob/master/screenshots/Pharos_Field_Mappings.png "Pharos Field Mappings")
 
    ---
 
