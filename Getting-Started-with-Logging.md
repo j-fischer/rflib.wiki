@@ -1,3 +1,37 @@
+## Prerequisites
+
+Before you start logging with RFLIB, ensure you have:
+1. **Installed RFLIB** in your org (see [Installation Guide](Home#installation))
+2. **Basic understanding** of logger levels: TRACE, DEBUG, INFO, WARN, ERROR, FATAL
+3. **Access to the Ops Center** for monitoring logs (requires appropriate permissions)
+
+## Quick Start Guide
+
+- **Step 1:** Add logging to your code using the examples below
+- **Step 2:** Configure your [Logger Settings](Logger-Settings) to control what gets logged and where
+- **Step 3:** Monitor your logs in the [Ops Center Log Monitor](Ops-Center-Logging-Dashboard)
+
+## Understanding Logger Settings Impact
+
+⚠️ **Important:** Logger settings control different aspects of logging behavior. Understanding these settings is crucial for effective logging:
+
+- **General Log Level**: Controls what messages are cached locally (in memory)
+- **Log Event Reporting Level**: Controls what messages are sent as Platform Events (visible in Ops Center)
+- **System Debug Log Level**: Controls what appears in Salesforce Debug Logs
+- **Archive Log Level**: Controls what gets stored in Big Objects for long-term retention
+
+**Example:** If you set:
+- General Log Level = INFO
+- Log Event Reporting Level = ERROR
+
+Then INFO level messages will still be captured and cached locally, but only ERROR and FATAL messages will appear in the Ops Center dashboard. This means when an ERROR occurs, you'll see ALL the cached messages (including INFO) in the log event details, providing full context for debugging.
+
+*[Screenshot Placeholder: Logger Settings Configuration Screen]*
+
+---
+
+## Code Examples
+
 ### Logging in a Lightning Web Component
 
 Import the log factory using the following import:
@@ -20,7 +54,12 @@ Last, use the logger to record log statements.
 ```
 handleSomeEvent(event) {
     // Note the variable length of arguments
-    this.logger.info('Event ocurred, {0} - {1}', 'foo', 'bar');
+    this.logger.info('Event occurred, {0} - {1}', 'foo', 'bar');
+    
+    // Log different severity levels
+    this.logger.debug('Detailed debug information');
+    this.logger.warn('Something unexpected happened');
+    this.logger.error('An error occurred but was handled');
 }
 ```
 
@@ -72,9 +111,171 @@ public static String doSomething(){
 }
 ```
 
+---
+
+## 🚨 Exception & Error Object Logging
+
+### Special Capability: ERROR and FATAL Levels
+
+One of RFLIB's most powerful features is the ability to pass **Exception objects directly** to ERROR and FATAL logging methods. This provides comprehensive error context including stack traces, cause chains, and exception details.
+
+⚠️ **Important:** Only ERROR and FATAL levels support Exception objects. WARN level does not have this capability.
+
+**✨ Key Benefits:**
+- Automatic stack trace capture
+- Exception cause chain analysis
+- Detailed error context preservation
+- No manual string conversion needed
+
+### Exception Logging Examples
+
+#### Basic Exception Logging
+```apex
+public class OrderService {
+    private static final rflib_Logger LOGGER = rflib_LoggerUtil.getFactory().createLogger('OrderService');
+    
+    public void processOrder(Order__c order) {
+        try {
+            // Business logic that might fail
+            validateOrder(order);
+            calculateTotals(order);
+            submitToExternalSystem(order);
+            
+        } catch (ValidationException ex) {
+            // WARN level - recoverable issue (no Exception object support)
+            LOGGER.warn('Order validation failed for Order {0}: {1}', new List<Object>{ order.Id, ex.getMessage() });
+            throw ex;
+            
+        } catch (CalloutException ex) {
+            // ERROR level - integration failure
+            LOGGER.error('External system integration failed for Order {0}', new List<Object>{ order.Id }, ex);
+            // Could retry or handle gracefully
+            
+        } catch (Exception ex) {
+            // FATAL level - unexpected critical error
+            LOGGER.fatal('Unexpected error processing Order {0}', new List<Object>{ order.Id }, ex);
+            throw ex;
+        }
+    }
+}
+```
+
+#### Advanced Exception Logging with Context
+```apex
+public class IntegrationService {
+    private static final rflib_Logger LOGGER = rflib_LoggerUtil.getFactory().createLogger('IntegrationService');
+    
+    public void syncData(List<Account> accounts) {
+        LOGGER.info('Starting data sync for {0} accounts', new List<Object>{ accounts.size() });
+        
+        for (Account acc : accounts) {
+            try {
+                syncSingleAccount(acc);
+                
+            } catch (HttpException ex) {
+                // Log with both context and exception details
+                LOGGER.error('HTTP integration failed for Account {0} - {1}', 
+                    new List<Object>{ acc.Id, acc.Name }, ex);
+                
+                // Continue processing other accounts
+                continue;
+                
+            } catch (Exception ex) {
+                // Critical error - log with full context and stop processing
+                LOGGER.fatal('Critical error during account sync. Account: {0}, remaining: {1}', 
+                    new List<Object>{ acc.Id, accounts.size() }, ex);
+                throw ex;
+            }
+        }
+        
+        LOGGER.info('Data sync completed successfully');
+    }
+}
+```
+
+### What Gets Captured
+
+When you log an Exception object, RFLIB automatically captures:
+
+**📋 Exception Details:**
+- Exception type and message
+- Complete stack trace
+- Line numbers and method names
+- Cause chain (if nested exceptions exist)
+
+**🎯 Context Information:**
+- Custom message with variable substitution
+- Timestamp and user context
+- Transaction and session details
+- Custom logger context name
+
+### Best Practices for Exception Logging
+
+✅ **DO:**
+```apex
+// Use appropriate log levels with Exception objects (ERROR and FATAL only)
+LOGGER.warn('Recoverable issue occurred: {0}', new List<Object>{ ex.getMessage() });  // WARN doesn't support Exception objects
+LOGGER.error('Integration failed', ex);            // ERROR supports Exception objects
+LOGGER.fatal('Critical system error', ex);         // FATAL supports Exception objects
+
+// Include relevant context with Exception objects
+LOGGER.error('Payment processing failed for Order {0}, Amount: {1}', 
+    new List<Object>{ orderId, amount }, ex);
+
+// Log at the right abstraction level
+LOGGER.error('User authentication failed for email {0}', 
+    new List<Object>{ userEmail }, ex);
+```
+
+❌ **DON'T:**
+```apex
+// Don't manually convert exceptions to strings for ERROR/FATAL levels
+LOGGER.error('Error occurred: ' + ex.getMessage());  // ❌ Loses stack trace, use Exception object instead
+
+// Don't try to pass Exception objects to WARN level
+LOGGER.warn('Recoverable issue', ex);               // ❌ TRACE, DEBUG, INFO,and WARN don't support Exception objects
+```
+
+### Exception Logging in Different Contexts
+
+#### Trigger Handlers
+```apex
+public void run(rflib_TriggerManager.Args args) {
+    try {
+        processRecords(args.newRecords);
+    } catch (Exception ex) {
+        LOGGER.fatal('Trigger execution failed for {0} records', 
+            new List<Object>{ args.newRecords.size() }, ex);
+        // Decide whether to rethrow or handle gracefully
+    }
+}
+```
+
+#### Lightning Web Components (Error Boundary Pattern)
+```javascript
+handleError(error) {
+    // Log client-side errors (limited exception detail)
+    logger.error('Component error occurred: {0}', JSON.stringify(error));
+}
+```
+
+![alt text](https://github.com/j-fischer/rflib/blob/master/screenshots/Logger_Settings.PNG 'Logger Settings')
+
+---
+
 ### Logging in Apex using the Batch pattern
 
-**It's important to note that batch logging should only be used in some rare situations. Please use the standard logger instead for best performance.**
+⚠️ **Important:** Batch logging should only be used in rare situations where DML limits are a concern. Please use the standard logger instead for best performance.
+
+**When to use batch logging:**
+- High-volume operations where DML limits might be exceeded
+- Situations where immediate log publishing isn't critical
+- Testing scenarios where you need precise control over when logs are published
+
+**When NOT to use batch logging:**
+- Normal application logging (use standard logger)
+- Error handling scenarios (immediate visibility is important)
+- Low-volume operations
 
 When using the batched logging pattern, the code is responsible for the publishing of the log events. This means that it is required to call the `rflib_Logger.publishBatchedLogEvents()` method at the end of any transaction. It does not matter what logger it is called on as all loggers manage batched log events globally. Batched logging will reduce the number of DML statements, especially for low log level configurations.
 
@@ -102,10 +303,10 @@ public static String doSomething(){
 
 Similar to the Logger, the `rflib_LogFinalizer` implementation is based on dependency injection and comes with a default implementation. Therefore, an instance can be instantiated using the `rflib_LoggerUtil` class. The following sample code highlights the key elements of a `Finalizer` implementation.
 
-The `rflib_DefaultLogFinalizer` will check the `ParentJobResult` and log an INFO statement if the transaction was successful. If the transaction failed, a FATAL statement with more details will be logged. All log statements that were generated in the `Queuable` will be included in the Log Event. 
+The `rflib_DefaultLogFinalizer` will check the `ParentJobResult` and log an INFO statement if the transaction was successful. If the transaction failed, a FATAL statement with more details will be logged. All log statements that were generated in the `Queueable` will be included in the Log Event. 
 
 ```
-public class FinalizerExample implements Queuable {
+public class FinalizerExample implements Queueable {
 
     private static final rflib_Logger LOGGER = rflib_LoggerUtil.getFactory().createLogger('FinalizerExample');
 
@@ -137,19 +338,43 @@ In Flow Builder, add an `Action` element to your Flow. When the New Action modal
 
 ### Logging Recommendations
 
-Logging is a bit of an art. There is not right or wrong way, so anything described in this section is simply a recommendation based on previous experiences. I hope this will be helpful when writing your code. These are my best practices:
+Logging is a bit of an art. Here are best practices based on real-world experience:
 
--   Generally use INFO statements
--   Try to create a log "stacktrace", which means that almost every function should have a log statement at the beginning with the arguments
--   Use TRACE statements within loops or for extremely large payloads
--   Every class or lightning component should have a logger instance
--   Use FATAL statements when catching unexpected exceptions in Aura Controller classes
--   Use ERROR statements in service classes, i.e. when catching errors after making a callout
--   Consider using the batch logger for classes dealing with callouts to avoid runtime exceptions created by the log framework
--   Use WARN level for situations that are recoverable, but should not really happen in the real world
--   Reduce log statements by using the formatting feature to easily print multiple variables in a single statement
--   Use `rflib_HttpRequest` instead of the Apex platform class, this can save hours of debugging integration issues
--   Avoid using batched logging unless it is absolutely necessary. It adds complexity to the code that should not be necessary since Salesforce released dedicated Governor limits for Platform Events
+**📋 General Guidelines:**
+- Generally use INFO statements for normal flow tracking
+- Try to create a log "stacktrace" - almost every function should log entry with arguments
+- Use TRACE statements within loops or for extremely large payloads
+- Every class or Lightning component should have a logger instance
+- Reduce log statements by using the formatting feature to print multiple variables efficiently
+
+**🚨 Exception Logging (Key Feature):**
+- **Pass Exception objects directly** to ERROR/FATAL methods for full stack traces
+- **WARN level does not support Exception objects** - use `ex.getMessage()` if needed
+- Use FATAL for unexpected exceptions in critical paths (controllers, integrations)
+- Use ERROR for service failures (callouts, external integrations)
+- Use WARN for recoverable issues that shouldn't happen in normal operation
+
+**Example of proper exception logging:**
+```apex
+// ✅ DO - Pass exception object directly to ERROR/FATAL
+LOGGER.error('Integration failed for Account {0}', new List<Object>{ accountId }, ex);
+
+// ✅ DO - For WARN level, include exception message manually
+LOGGER.warn('Validation issue for Account {0}: {1}', new List<Object>{ accountId, ex.getMessage() });
+
+// ❌ DON'T - Lose valuable stack trace information for ERROR/FATAL
+LOGGER.error('Integration failed: ' + ex.getMessage());
+```
+
+**⚡ Performance & Integration:**
+- Use `rflib_HttpRequest` instead of the Apex platform class for debugging integration issues
+- Consider using batch logger for high-volume callout operations to avoid DML limit issues
+- Avoid batched logging unless absolutely necessary (Platform Events have dedicated governor limits)
+
+**🎯 Context & Clarity:**
+- Include relevant business context in log messages
+- Use consistent logger names (typically class name)
+- Log at appropriate levels - don't spam with overly verbose DEBUG messages
 
 ### Using the RFLIB Plugin for Salesforce CLI
 
@@ -168,3 +393,50 @@ sf plugins install rflib-plugin
 ```
 
 For a detailed guide on installation and commands, see the [RFLIB Plugin for Salesforce CLI](RFLIB-Plugin-for-Salesforce-CLI) page.
+
+---
+
+## Common Scenarios and Troubleshooting
+
+### Scenario 1: "I don't see my log messages in the Ops Center"
+**Solution:** Check your Logger Settings:
+1. Verify **Log Event Reporting Level** is set to include your message level
+2. Confirm **General Log Level** allows your messages to be cached
+3. Check if the user has access to the Ops Center
+
+*[Screenshot Placeholder: Ops Center Log Monitor with no results vs. results]*
+
+### Scenario 2: "My logs are cluttering Salesforce Debug Logs"
+**Solution:** Adjust **System Debug Log Level** to INFO or WARN in production environments
+
+### Scenario 3: "I need to debug an issue but don't want to spam the team"
+**Solution:** Use user-specific Logger Settings to temporarily lower log levels for your user only
+
+### Scenario 4: "Understanding what gets logged where"
+**Example Configuration:**
+- General Log Level = DEBUG (captures everything)
+- Log Event Reporting Level = ERROR (only errors go to Ops Center)
+- System Debug Log Level = INFO (moderate Salesforce log output)
+- Archive Log Level = WARN (long-term storage for warnings and above)
+
+**Result:** When an ERROR occurs, you'll see:
+- All DEBUG/INFO/WARN messages in the log event details (full context)
+- Only the ERROR in the Ops Center dashboard
+- INFO and above in Salesforce Debug Logs
+- WARN and above stored for long-term analysis
+
+*[Screenshot Placeholder: Logger Settings configuration example]*
+
+---
+
+## Next Steps
+
+1. **Configure Logger Settings**: Start with the [recommended values](Logger-Settings) for your environment
+2. **Monitor Your Logs**: Access the [Ops Center](Ops-Center-Overview) to view and analyze your logs
+3. **Set Up Alerts**: Configure email notifications for critical errors
+4. **Explore Advanced Features**: Consider [Log Aggregation](Getting-Started-with-Log-Aggregation) for trend analysis
+
+**Related Topics:**
+- [Logger Settings Detailed Guide](Logger-Settings)
+- [Ops Center Log Monitor](Ops-Center-Logging-Dashboard)
+- [Masking Sensitive Data](Masking-Log-Messages)

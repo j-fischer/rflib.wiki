@@ -1,108 +1,139 @@
-### Setting up the Framework
+# Getting Started with the Trigger Framework
 
-The trigger framework of this library requires custom metadata to be create for any trigger that you create. To add a new trigger, create a new Apex class that implements the `rflib_TriggerHandler` interface and its methods.
+## What is the RFLIB Trigger Framework?
 
-Next, create the actual trigger, i.e. an Account trigger as displayed below. It is recommended to create the trigger for all events so that future trigger additions only require the new class and the custom metadata record.
+The RFLIB Trigger Framework provides a **metadata-driven approach** to managing Salesforce triggers, offering:
 
+- **Decoupled design**: Separate trigger logic from trigger declarations
+- **Configurable activation**: Enable/disable handlers without code changes
+- **Error handling**: Built-in logging and exception management
+- **Recursion tracking**: Prevent infinite trigger loops
+- **Order control**: Define execution sequence for multiple handlers
+
+## Prerequisites
+
+1. **RFLIB installed** in your org
+2. **Understanding of Salesforce triggers** and governor limits
+3. **Custom Metadata configuration** access
+4. **Basic Apex development** knowledge
+
+## Architecture Overview
+
+The framework follows this pattern:
+1. **Trigger** → calls `rflib_TriggerManager.dispatch()`
+2. **TriggerManager** → reads Custom Metadata configuration
+3. **Configuration** → defines which handlers to execute
+4. **Handlers** → contain your business logic
+
+*[Screenshot Placeholder: Trigger Framework architecture diagram]*
+
+---
+
+## Setup Guide
+
+### Step 1: Create Your Handler Class
+
+Create a new Apex class that implements the `rflib_TriggerHandler` interface:
+
+```apex
+public class AccountValidationHandler implements rflib_TriggerHandler {
+    
+    private static final rflib_Logger LOGGER = rflib_LoggerUtil.getFactory().createLogger('AccountValidationHandler');
+    
+    public void run(rflib_TriggerManager.Args args) {
+        LOGGER.info('AccountValidationHandler.run() invoked for {0} event with {1} records', 
+                   args.operation, args.newRecords.size());
+        
+        if (args.operation == TriggerOperation.BEFORE_INSERT || 
+            args.operation == TriggerOperation.BEFORE_UPDATE) {
+            validateAccounts(args.newRecords);
+        }
+    }
+    
+    public void onConsecutiveRun(rflib_TriggerManager.Args args, Integer numInvocation) {
+        LOGGER.warn('AccountValidationHandler recursive execution #{0} detected', numInvocation);
+        // Handle recursive scenario if needed
+    }
+    
+    private void validateAccounts(List<Account> accounts) {
+        // Your validation logic here
+        for (Account acc : accounts) {
+            if (String.isBlank(acc.Phone)) {
+                acc.addError('Phone number is required');
+            }
+        }
+    }
+}
 ```
+
+### Step 2: Create the Trigger
+
+Create a **single trigger** for all events (recommended approach):
+
+```apex
 trigger AccountTrigger on Account (before insert, after insert, before update, after update, before delete, after delete) {
     rflib_TriggerManager.dispatch(Account.SObjectType);
 }
 ```
 
-Once the trigger is created, create a handler implementing the `rflib_TriggerHandler` interface as outlined below. 
+⚠️ **Important:** Create the trigger for all events even if you don't need them all initially. This prevents future deployments when adding new handler events.
+
+### Step 3: Configure the Custom Metadata
+
+Create a **Trigger Configuration** record:
+
+*[Screenshot Placeholder: Custom Metadata configuration screen]*
+
+**Required Fields:**
+- **Label**: Descriptive name (e.g., "Account Validation Handler")
+- **Object_Name__c**: `Account`
+- **Event__c**: `BEFORE_INSERT` (or your desired trigger event)
+- **Class_Name__c**: `AccountValidationHandler`
+- **Active__c**: `true`
+- **Order__c**: `1` (execution order if multiple handlers exist)
+
+---
+
+## Advanced Configuration
+
+### Multiple Handlers Example
+
+You can have multiple handlers for the same object and event:
 
 ```
-/*
- * Copyright (c) 2019 Johannes Fischer <fischer.jh@gmail.com>
- * All rights reserved.
- *
- * Redistribution and use in source and binary forms, with or without
- * modification, are permitted provided that the following conditions are met:
- *
- * 1. Redistributions of source code must retain the above copyright notice,
- *    this list of conditions and the following disclaimer.
- * 2. Redistributions in binary form must reproduce the above copyright
- *    notice, this list of conditions and the following disclaimer in the
- *    documentation and/or other materials provided with the distribution.
- * 3. Neither the name of mosquitto nor the names of its
- *    contributors may be used to endorse or promote products derived from
- *    this software without specific prior written permission.
- *
- * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
- * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
- * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
- * ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
- * LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
- * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
- * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
- * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
- * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
- * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
- * POSSIBILITY OF SUCH DAMAGE.
- */
+Handler 1: Account Validation (Order: 1)
+Handler 2: Account Enrichment (Order: 2)  
+Handler 3: Account Integration (Order: 3)
+```
 
-/**
- * @group Trigger
- * @description Base interface for the trigger framework.
- */ 
-public interface rflib_TriggerHandler {
+### Feature Switch Integration
 
-    /**
-     * Method to be invoked by the Trigger Framework when a trigger is executed in the main event context. 
-     * @param  args The TriggerManager.Args object containing all event details.
-     */
-    void run(rflib_TriggerManager.Args args);
+The framework automatically respects these feature switches:
+- `All_Triggers`: Disables all trigger execution
+- `rflib_Disable_All_Triggers`: Alternative disable switch
 
-    /**
-     * Method to be invoked by the Trigger Framework in the vent of a recursive invocation. The counter will the number 
-     * of times the recursive loop was entered.  
-     * 
-     * @param  args          The TriggerManager.Args object containing all event details.
-     * @param  numInvocation The number of times this event trigger has been invoked in the recursive context. 
-     *                       Note that the number increases per event type, i.e. before and after update trigger
-     *                       will each have a counter of 1 during the first cycle.
-     */
-    void onConsecutiveRun(rflib_TriggerManager.Args args, Integer numInvocation);
+```apex
+// This check is built into the framework
+if (rflib_FeatureSwitch.isTurnedOff('All_Triggers')) {
+    LOGGER.warn('All triggers disabled via feature switch');
+    return;
 }
 ```
 
-### Unit Tests
+*[Screenshot Placeholder: Feature switch configuration for triggers]*
 
-The following code is a sample test class that should basically work for any Apex Trigger. You simply need to change the record to be inserted to make sure it complies with your org's required fields and data validations. The test asserts that the framework is invoked and provides 100% test coverage for the trigger. 
+---
 
-```
-/*
- * Copyright (c) 2019 Johannes Fischer <fischer.jh@gmail.com>
- * All rights reserved.
- *
- * Redistribution and use in source and binary forms, with or without
- * modification, are permitted provided that the following conditions are met:
- *
- * 1. Redistributions of source code must retain the above copyright notice,
- *    this list of conditions and the following disclaimer.
- * 2. Redistributions in binary form must reproduce the above copyright
- *    notice, this list of conditions and the following disclaimer in the
- *    documentation and/or other materials provided with the distribution.
- * 3. Neither the name of mosquitto nor the names of its
- *    contributors may be used to endorse or promote products derived from
- *    this software without specific prior written permission.
- *
- * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
- * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
- * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
- * ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
- * LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
- * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
- * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
- * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
- * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
- * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
- * POSSIBILITY OF SUCH DAMAGE.
- */
- @IsTest
- @SuppressWarnings('PMD.ClassNamingConventions')
-private class SampleAccountTriggerTest {
+## Testing Your Trigger Framework
+
+### Unit Test Template
+
+Here's a test template for your trigger framework:
+
+```apex
+@IsTest
+@SuppressWarnings('PMD.ClassNamingConventions')
+private class AccountTriggerTest {
 
     private static final String AFTER_INSERT = TriggerOperation.AFTER_INSERT.name();
     
@@ -113,6 +144,7 @@ private class SampleAccountTriggerTest {
 
     @IsTest
     public static void testTriggerExecution() {
+        // Mock the trigger configuration
         rflib_TriggerManager.QUERY_LOCATOR = new rflib_MockTriggerConfigQueryLocator(
             createConfiguration(), 
             Account.SObjectType.getDescribe().getName(), 
@@ -120,12 +152,10 @@ private class SampleAccountTriggerTest {
         );
         
         Test.startTest();
-        insert new Account(
-            Name = 'Test Company'
-        );
+        insert new Account(Name = 'Test Company');
         Test.stopTest();
 
-        // Based on the configuration, the handler should be invoked once for the AFTER_INSERT trigger
+        // Verify the handler was invoked
         System.assertEquals(1, rflib_MockTriggerHandler.CAPTURED_RUN_TRIGGER_ARGS.size());
 
         rflib_TriggerManager.Args args = rflib_MockTriggerHandler.CAPTURED_RUN_TRIGGER_ARGS.get(0);
@@ -134,7 +164,6 @@ private class SampleAccountTriggerTest {
     }
 
     private static rflib_Trigger_Configuration__mdt createConfiguration() {
-        // Use the rflib_MockTriggerHandler to capture details about the trigger invocation
         return new rflib_Trigger_Configuration__mdt(
             Active__c = true,
             Class_Name__c = 'rflib_MockTriggerHandler',
@@ -146,11 +175,105 @@ private class SampleAccountTriggerTest {
 }
 ```
 
-### Feature Switches Supported by the Trigger Framework
+**Key Points:**
+- Use `rflib_TestUtil.prepareLoggerForUnitTests()` in test setup
+- Mock the configuration using `rflib_MockTriggerConfigQueryLocator`
+- Verify handler execution with `rflib_MockTriggerHandler.CAPTURED_RUN_TRIGGER_ARGS`
 
-The Trigger Framework supports two Feature Switches that, when set up, will drive the behavior of the framework. The following table outlines how the Feature Switches need to be set up. 
+---
 
-| Label                           | Feature Switch Name | Switch Name                               | Scope Type           | Description                                                                                                 |
-|---------------------------------|---------------------|-------------------------------------------|----------------------|-------------------------------------------------------------------------------------------------------------|
-| Disable All Retryable Actions   | Any Valid Name      | rflib_Disable_All_Retryable_Actions      | All Scopes Supported | If turned on, all configured Retryable Actions will be ignored for the current user.                        |
-| Disable All Triggers            | Any Valid Name      | rflib_Desable_All_Triggers               | All Scopes Supported | If turned on, all configured Trigger Handlers will be ignored during the transaction for the current user.  |
+## Built-in Feature Switches
+
+The Trigger Framework automatically supports these feature switches:
+
+| Switch Name | Description | Use Case |
+|-------------|-------------|----------|
+| `All_Triggers` | Disables all trigger execution | Emergency circuit breaker |
+| `rflib_Disable_All_Triggers` | Alternative disable switch | Alternative naming preference |
+
+**Example Usage:**
+```
+// Create a feature switch with Global scope:
+Switch Name: All_Triggers
+Turned On: false (normal operation)
+
+// During an emergency:
+Update to: true (disables all triggers)
+```
+
+*[Screenshot Placeholder: Emergency trigger disable process]*
+
+---
+
+## Troubleshooting & Best Practices
+
+### Common Issues
+
+#### Issue 1: "Handler not executing"
+**Troubleshooting Checklist:**
+1. ✅ Custom Metadata record exists and is **Active**
+2. ✅ **Object_Name__c** matches exactly (`Account`, not `account`)
+3. ✅ **Event__c** matches the trigger event (`BEFORE_INSERT`)
+4. ✅ **Class_Name__c** matches your handler class name exactly
+5. ✅ Handler class implements `rflib_TriggerHandler` interface
+6. ✅ No feature switches disabling triggers
+
+#### Issue 2: "Recursive trigger detected"
+**Solution:** The framework tracks recursion automatically. Implement logic in `onConsecutiveRun()`:
+```apex
+public void onConsecutiveRun(rflib_TriggerManager.Args args, Integer numInvocation) {
+    if (numInvocation > 2) {
+        LOGGER.error('Too many recursive calls, skipping execution');
+        return;
+    }
+    // Handle controlled recursion
+}
+```
+
+#### Issue 3: "Multiple handlers not executing in order"
+**Solution:** Check the **Order__c** field in your configurations:
+```
+Handler A: Order = 1 (executes first)
+Handler B: Order = 2 (executes second)
+Handler C: Order = 3 (executes third)
+```
+
+### Best Practices
+
+✅ **DO:**
+- Create one trigger per object with all events
+- Use descriptive handler class names
+- Implement proper logging in handlers
+- Use the `Order__c` field for execution sequence
+- Test with the provided test template
+- Handle bulk operations (200 records)
+
+❌ **DON'T:**
+- Create multiple triggers per object
+- Put business logic directly in triggers
+- Ignore the `onConsecutiveRun()` method
+- Forget to activate your Custom Metadata records
+- Hard-code values in handlers
+
+### Performance Considerations
+
+- **Bulkification**: Always handle collections, not single records
+- **SOQL Optimization**: Use selective queries within handlers
+- **Governor Limits**: Monitor DML and SOQL usage across all handlers
+- **Async Processing**: Consider [Retryable Actions](Getting-Started-with-Retryable-Actions) for heavy operations
+
+*[Screenshot Placeholder: Trigger performance monitoring dashboard]*
+
+---
+
+## Next Steps
+
+1. **Start Simple**: Create one handler for one object and event
+2. **Test Thoroughly**: Use the provided test template
+3. **Monitor Performance**: Use the Ops Center to watch for issues
+4. **Scale Gradually**: Add more handlers as needed
+
+**Related Topics:**
+- [Feature Switches](Getting-Started-with-Feature-Switches) - Control trigger execution
+- [Retryable Actions](Getting-Started-with-Retryable-Actions) - Async processing from triggers
+- [Logging](Getting-Started-with-Logging) - Monitor trigger execution

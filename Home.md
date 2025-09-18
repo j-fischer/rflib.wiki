@@ -4,7 +4,15 @@
 
 &#x20; &#x20;
 
-RFLIB helps developers create clean, production-ready Salesforce code with a high level of operational supportability. Inspired by Dan Appleman’s logging design patterns, RFLIB provides robust tools for logging, diagnostics, and feature toggling, ensuring better visibility and control for both development and production environments.
+RFLIB helps developers create clean, production-ready Salesforce code with a high level of operational supportability. Inspired by Dan Appleman's logging design patterns, RFLIB provides robust tools for logging, diagnostics, and feature toggling, ensuring better visibility and control for both development and production environments.
+
+## Why Choose RFLIB?
+
+RFLIB reduces the learning curve for building enterprise-grade Salesforce applications by providing:
+- **Out-of-the-box solutions** for common development challenges
+- **Production-ready patterns** that scale with your org
+- **Comprehensive monitoring** and debugging capabilities
+- **Minimal configuration** required to get started
 
 ---
 
@@ -25,7 +33,7 @@ RFLIB helps developers create clean, production-ready Salesforce code with a hig
 - **Advanced Log Management**: Features include batched logging, log aggregation, and platform event-based reporting.
 - **Log Archiving**: Store logs in Big Objects for querying beyond Salesforce’s 72-hour limit.
 - **Integrated Dashboards**: Real-time and historical log review with filtering capabilities.
-- **Log Aggregation**: Use the observibility feature to see error counts on daily and weekly basis, helping you to identify when to action and what errors to prioritize before you need to review the entire set of log messages. 
+- **Log Aggregation**: Use the observability feature to see error counts on daily and weekly basis, helping you identify when to take action and which errors to prioritize before reviewing the entire set of log messages. 
 
 ### Feature Switches
 
@@ -79,25 +87,29 @@ sf project deploy start -o <your_org_alias>
 
 ## Getting Started
 
-1. **Explore Core Features**:
+### For New Users (Recommended Learning Path)
 
-   - [Logging Framework](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Logging)
-   - [Feature Switches](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Feature-Switches)
-   - [Retryable Actions](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Retryable-Actions)
+**Step 1: Install and Set Up**
+1. [Install RFLIB](#installation) using the unlocked package
+2. Review [Global Config Settings](https://github.com/j-fischer/rflib/wiki/Global-Config-Settings) for initial configuration
 
-2. **Use Dashboards**:
+**Step 2: Start with Logging**
+1. [Getting Started with Logging](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Logging) - Start here for immediate value
+2. [Logger Settings](https://github.com/j-fischer/rflib/wiki/Logger-Settings) - Configure logging levels for your environment
+3. [Ops Center Log Monitor](https://github.com/j-fischer/rflib/wiki/Ops-Center-Logging-Dashboard) - Monitor your logs
 
-   - [Ops Center Log Monitor](https://github.com/j-fischer/rflib/wiki/Ops-Center-Logging-Dashboard)
-   - [Permissions Explorer](https://github.com/j-fischer/rflib/wiki/Ops-Center-Permissions-Explorer)
+**Step 3: Add Advanced Features**
+1. [Feature Switches](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Feature-Switches) - Control feature rollouts
+2. [Application Events](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Application-Events) - Track business metrics
 
-3. **Learn Best Practices**:
+**Step 4: Explore Specialized Features** (as needed)
+- [Trigger Framework](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-the-Trigger-Framework) - For trigger management
+- [Retryable Actions](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Retryable-Actions) - For reliable async processing
+- [HTTP Mocking](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-HTTP-Mocking) - For integration testing
 
-   - [Setting Up HTTP Mocking](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-HTTP-Mocking)
-   - [Configuring Logging Levels](https://github.com/j-fischer/rflib/wiki/Logger-Settings)
-
-4. **Try Examples**:
-
-   - Check the [Demo Project](https://github.com/j-fischer/rflib-demo) for sample implementations.
+### Quick Reference
+- [Demo Project](https://github.com/j-fischer/rflib-demo) - See complete examples
+- [Ops Center Overview](https://github.com/j-fischer/rflib/wiki/Ops-Center-Overview) - Central monitoring hub
 
 ---
 
