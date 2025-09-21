@@ -17,8 +17,6 @@ To enable the Ops Center application, assign the `Ops Center Access` permission 
 
 ![Archive mode with date filters and Query Archive button highlighted](https://github.com/j-fischer/rflib/blob/master/screenshots/Log_Monitor_Log_Archive.png 'Archive mode controls')
 
-![Confirmation dialog displayed before clearing archived log events](https://github.com/j-fischer/rflib/blob/master/screenshots/Log_Archive_Clear.png 'Clear archive confirmation')
-
 > **Performance Note**: In large organizations, the "Historic and New Messages" mode can take a considerable amount of time to load all messages from the last 72 hours and might hit governor limits. This mode is best suited for non-production orgs or during development. For production environments, especially with high log volumes, using the Log Archive mode is recommended as it provides better performance and reliability. See the `Archive Log Level` [Logger Setting](https://github.com/j-fischer/rflib/wiki/Global-Config-Settings) for more details on how to store logs in the archive.
 
 #### Archive Utilities
@@ -26,6 +24,8 @@ To enable the Ops Center application, assign the `Ops Center Access` permission 
 - **Start Date / End Date inputs** – Available only in Archive mode. Use these to narrow the archive query window before pressing **Query Archive**.
 - **Query Archive** – Re-runs the archive search. If the configured query limit is reached the component raises a toast so you can refine your filter.
 - **Archive menu → Clear Archive** – Permanently deletes up to the oldest 50,000 archived records via `rflib_LogArchiveController.clearArchive`. Use cautiously; the modal confirmation explains the impact before the deletion runs. Note that manual deletion is not necessary if you have configured the Log Event Archive Cleanup job in the Management Console, which automatically maintains your archive based on your retention settings.
+
+![Confirmation dialog displayed before clearing archived log events](https://github.com/j-fischer/rflib/blob/master/screenshots/Log_Archive_Clear.png 'Clear archive confirmation')
 
 See the [Log Archive](https://github.com/j-fischer/rflib/wiki/Log-Archive) for more details.
 
