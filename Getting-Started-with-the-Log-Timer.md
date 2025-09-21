@@ -2,7 +2,7 @@
 
 RFLIB's Log Timer captures the time between calling `startLogTimer` and finishing with `done()`. When the elapsed time exceeds the threshold you provide, the logger writes a message at the level you choose (defaulting to WARN) so slow operations stand out alongside your other log events. If the work completes inside the threshold, the timer still records a TRACE entry, giving you consistent timing data for typical runs.
 
-Consider adding a log timer when you want to:
+Consider adding a Log Timer when you want to:
 
 - Track the performance of flow actions, Apex calls, Lightning handlers, or integration steps that are sensitive to latency.
 - Spot regressions by comparing how long the same unit of work takes across releases, orgs, or user segments.
@@ -27,7 +27,7 @@ export default class MyModule extends LightningElement {
 }
 ```
 
-Finally, start a log timer and mark it as done.
+Finally, start a Log Timer and mark it as done.
 
 ```
 handleSomeEvent(event) {
@@ -40,7 +40,7 @@ handleSomeEvent(event) {
 }
 ```
 
-### Using the log timer in a Lightning Aura Component
+### Using the Log Timer in a Lightning Aura Component
 
 Insert the logger factory and logger component into any Lightning Component, preferably at the top of the markup.
 
@@ -49,7 +49,7 @@ Insert the logger factory and logger component into any Lightning Component, pre
 <c:rflibLoggerCmp aura:id="logger" name="MyCustomContext" appendComponentId="false" />
 ```
 
-Then retrieve the logger from your controller or helper code. Also retrieve the logger factory to start the log timer.
+Then retrieve the logger from your controller or helper code. Also retrieve the logger factory to start the Log Timer.
 
 ```
 ({
@@ -66,13 +66,13 @@ Then retrieve the logger from your controller or helper code. Also retrieve the 
 })
 ```
 
-### Using the log timer in Apex
+### Using the Log Timer in Apex
 
 Create a logger in your Apex class using the following command:
 
 `rflib_LogTimer logTimer = rflib_LoggerUtil.startLogTimer(LOGGER, 300, 'My Timer Name');`
 
-Then execute your business logic, followed by completing the log timer.
+Then execute your business logic, followed by completing the Log Timer.
 
 `logTimer.done();`
 
