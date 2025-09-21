@@ -66,7 +66,7 @@ Then retrieve the logger from your controller or helper code. Also retrieve the 
 })
 ```
 
-### Logging in Apex
+### Using the log timer in Apex
 
 Create a logger in your Apex class using the following command:
 
