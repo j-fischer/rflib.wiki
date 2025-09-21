@@ -1,5 +1,3 @@
-# Getting Started with the Trigger Framework
-
 ## What is the RFLIB Trigger Framework?
 
 The RFLIB Trigger Framework provides a **metadata-driven approach** to managing Salesforce triggers, offering:

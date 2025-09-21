@@ -1,5 +1,3 @@
-# Getting Started with Feature Switches
-
 ## What Are Feature Switches?
 
 Feature switches (also called feature flags or feature toggles) are an integral part of modern org development. They allow you to:

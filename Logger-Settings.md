@@ -1,5 +1,3 @@
-# Logger Settings
-
 Use the Ops Center app to control how the client and server loggers behave across orgs, profiles, and individual users. The table below lists every field, but the sections that follow walk through how to update values safely.
 
 ## Accessing the Logger Settings Tab

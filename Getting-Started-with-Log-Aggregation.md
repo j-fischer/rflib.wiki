@@ -1,5 +1,3 @@
-# Getting Started with Log Aggregation
-
 ## Introduction
 
 Monitoring is an essential part of maintaining the health and performance of any application. Acting on issues identified by the logging framework ensures that your systems stay reliable and performant. However, actively reviewing log files or email notifications can quickly become overwhelming, especially for applications with frequent issues. Over time, email alerts are often ignored or filtered, defeating the purpose of proactive monitoring.
