@@ -21,7 +21,6 @@ RFLIB reduces the learning curve for building enterprise-grade Salesforce applic
 - [Installation](#installation)
 - [Key Features](#key-features)
 - [Getting Started](#getting-started)
-- [Documentation](https://github.com/j-fischer/rflib/wiki)
 
 ---
 
@@ -50,6 +49,7 @@ RFLIB reduces the learning curve for building enterprise-grade Salesforce applic
 
 - **Seamless Testing**: Simulate HTTP responses in Salesforce for integration testing without external dependencies.
 - **Customizable Behavior**: Configure mock endpoints and payloads via Custom Metadata.
+- **Use Cases**: Ideal for web service integrations development while the web service endpoint is developed in parallel.
 
 ### Retryable Actions
 
@@ -91,11 +91,11 @@ sf project deploy start -o <your_org_alias>
 
 **Step 1: Install and Set Up**
 1. [Install RFLIB](#installation) using the unlocked package
-2. Review [Global Config Settings](https://github.com/j-fischer/rflib/wiki/Global-Config-Settings) for initial configuration
+2. Review [Global Config Settings](https://github.com/j-fischer/rflib/wiki/Global-Config-Settings) to learn about the highest level of configuration settings
 
 **Step 2: Start with Logging**
-1. [Getting Started with Logging](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Logging) - Start here for immediate value
-2. [Logger Settings](https://github.com/j-fischer/rflib/wiki/Logger-Settings) - Configure logging levels for your environment
+1. [Getting Started with Logging](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Logging) - Learn how to instrument your code with logging
+2. [Logger Settings](https://github.com/j-fischer/rflib/wiki/Logger-Settings) - Configure logging for your environment and users
 3. [Ops Center Log Monitor](https://github.com/j-fischer/rflib/wiki/Ops-Center-Logging-Dashboard) - Monitor your logs
 
 **Step 3: Add Advanced Features**
@@ -105,7 +105,7 @@ sf project deploy start -o <your_org_alias>
 **Step 4: Explore Specialized Features** (as needed)
 - [Trigger Framework](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-the-Trigger-Framework) - For trigger management
 - [Retryable Actions](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Retryable-Actions) - For reliable async processing
-- [HTTP Mocking](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-HTTP-Mocking) - For integration testing
+- [HTTP Mocking](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-HTTP-Mocking) - For advanced integration development 
 
 ### Quick Reference
 - [Demo Project](https://github.com/j-fischer/rflib-demo) - See complete examples
@@ -113,20 +113,8 @@ sf project deploy start -o <your_org_alias>
 
 ---
 
-## Documentation
-
-Access the [full documentation](https://github.com/j-fischer/rflib/wiki) for in-depth guides, best practices, and configuration details.
-
----
-
-## Contribute
-
-Join our growing community! Report issues, request features, or contribute via our [GitHub repository](https://github.com/j-fischer/rflib/issues).
-
----
-
 ## Support
 
-For assistance, please refer to our [Wiki](https://github.com/j-fischer/rflib/wiki) or contact us via GitHub Issues.
+For assistance, please refer to our [Wiki](https://github.com/j-fischer/rflib/wiki) or contact us via [GitHub issues](https://github.com/j-fischer/rflib/issues).
 
 Happy Coding!
