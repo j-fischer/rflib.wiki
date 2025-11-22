@@ -35,12 +35,10 @@ Here is a sample configuration:
 2. Set `Http_Mocking_Enabled` to `TRUE`
 3. Optional: Configure additional settings as needed
 
-*[Screenshot Placeholder: Global Settings HTTP Mocking configuration]*
-
 ### Step 2: Create Mock Endpoints
 Create records in the **RFLIB HTTP Mock Endpoint** Custom Metadata Type:
 
-*[Screenshot Placeholder: Mock Endpoint configuration form]*
+![Mock Endpoint configuration form](https://github.com/j-fischer/rflib/blob/main/screenshots/Mock_Endpoint_Configuration_Sample.png)
 
 ### Step 3: Use rflib_HttpRequest in Your Code
 
@@ -127,8 +125,6 @@ Response Payload: {"error": "Internal Server Error"}
 Is Active: true
 ```
 
-*[Screenshot Placeholder: Multiple mock endpoint configurations]*
-
 ---
 
 ## Advanced Features
@@ -182,8 +178,6 @@ Http_Mocking_Throw_Error_If_Mock_Not_Found: FALSE
 - Use `Http_Mocking_Allow_In_Production: FALSE` to prevent accidents
 - Monitor logs for unexpected mock usage
 - Document all mock configurations
-
-*[Screenshot Placeholder: HTTP Mocking troubleshooting workflow]*
 
 ---
 

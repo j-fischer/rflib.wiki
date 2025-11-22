@@ -23,8 +23,6 @@ The framework follows this pattern:
 3. **Configuration** → defines which handlers to execute
 4. **Handlers** → contain your business logic
 
-*[Screenshot Placeholder: Trigger Framework architecture diagram]*
-
 ---
 
 ## Setup Guide
@@ -80,7 +78,7 @@ trigger AccountTrigger on Account (before insert, after insert, before update, a
 
 Create a **Trigger Configuration** record:
 
-*[Screenshot Placeholder: Custom Metadata configuration screen]*
+![Trigger configuration custom metadata record](https://github.com/j-fischer/rflib/blob/master/screenshots/Trigger_Framework_CMT_Create_Handler.png 'Trigger configuration custom metadata record')
 
 **Required Fields:**
 - **Label**: Descriptive name (e.g., "Account Validation Handler")
@@ -107,18 +105,17 @@ Handler 3: Account Integration (Order: 3)
 ### Feature Switch Integration
 
 The framework automatically respects these feature switches:
-- `All_Triggers`: Disables all trigger execution
-- `rflib_Disable_All_Triggers`: Alternative disable switch
+- `rflib_Disable_All_Triggers`: Disable switch
 
 ```apex
 // This check is built into the framework
-if (rflib_FeatureSwitch.isTurnedOff('All_Triggers')) {
+if (rflib_FeatureSwitch.isTurnedOff('rflib_Disable_All_Triggers')) {
     LOGGER.warn('All triggers disabled via feature switch');
     return;
 }
 ```
 
-*[Screenshot Placeholder: Feature switch configuration for triggers]*
+![Disable all triggers feature switch configuration](https://github.com/j-fischer/rflib/blob/master/screenshots/Feature_Switch_CMT_Disable_All_Triggers.png 'Disable all triggers feature switch configuration')
 
 ---
 
@@ -186,20 +183,9 @@ The Trigger Framework automatically supports these feature switches:
 
 | Switch Name | Description | Use Case |
 |-------------|-------------|----------|
-| `All_Triggers` | Disables all trigger execution | Emergency circuit breaker |
-| `rflib_Disable_All_Triggers` | Alternative disable switch | Alternative naming preference |
+| `rflib_Disable_All_Triggers` |  Disables all trigger execution | Emergency circuit breaker |
 
-**Example Usage:**
-```
-// Create a feature switch with Global scope:
-Switch Name: All_Triggers
-Turned On: false (normal operation)
-
-// During an emergency:
-Update to: true (disables all triggers)
-```
-
-*[Screenshot Placeholder: Emergency trigger disable process]*
+Turning off all triggers can be useful when dealing with large data operations using Dataloader or ETL tools.
 
 ---
 
@@ -243,13 +229,12 @@ Handler C: Order = 3 (executes third)
 - Use descriptive handler class names
 - Implement proper logging in handlers
 - Use the `Order__c` field for execution sequence
-- Test with the provided test template
+- Test trigger with the provided test template
 - Handle bulk operations (200 records)
 
 ❌ **DON'T:**
 - Create multiple triggers per object
 - Put business logic directly in triggers
-- Ignore the `onConsecutiveRun()` method
 - Forget to activate your Custom Metadata records
 - Hard-code values in handlers
 
@@ -259,8 +244,6 @@ Handler C: Order = 3 (executes third)
 - **SOQL Optimization**: Use selective queries within handlers
 - **Governor Limits**: Monitor DML and SOQL usage across all handlers
 - **Async Processing**: Consider [Retryable Actions](Getting-Started-with-Retryable-Actions) for heavy operations
-
-*[Screenshot Placeholder: Trigger performance monitoring dashboard]*
 
 ---
 

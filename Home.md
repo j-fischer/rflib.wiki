@@ -9,6 +9,7 @@ RFLIB helps developers create clean, production-ready Salesforce code with a hig
 ## Why Choose RFLIB?
 
 RFLIB reduces the learning curve for building enterprise-grade Salesforce applications by providing:
+
 - **Out-of-the-box solutions** for common development challenges
 - **Production-ready patterns** that scale with your org
 - **Comprehensive monitoring** and debugging capabilities
@@ -90,24 +91,31 @@ sf project deploy start -o <your_org_alias>
 ### For New Users (Recommended Learning Path)
 
 **Step 1: Install and Set Up**
+
 1. [Install RFLIB](#installation) using the unlocked package
 2. Review [Global Config Settings](https://github.com/j-fischer/rflib/wiki/Global-Config-Settings) to learn about the highest level of configuration settings
 
 **Step 2: Start with Logging**
+
 1. [Getting Started with Logging](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Logging) - Learn how to instrument your code with logging
 2. [Logger Settings](https://github.com/j-fischer/rflib/wiki/Logger-Settings) - Configure logging for your environment and users
 3. [Ops Center Log Monitor](https://github.com/j-fischer/rflib/wiki/Ops-Center-Logging-Dashboard) - Monitor your logs
 
 **Step 3: Add Advanced Features**
+
 1. [Feature Switches](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Feature-Switches) - Control feature rollouts
 2. [Application Events](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Application-Events) - Track business metrics
 
 **Step 4: Explore Specialized Features** (as needed)
+
 - [Trigger Framework](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-the-Trigger-Framework) - For trigger management
 - [Retryable Actions](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Retryable-Actions) - For reliable async processing
-- [HTTP Mocking](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-HTTP-Mocking) - For advanced integration development 
+- [HTTP Mocking](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-HTTP-Mocking) - For advanced integration development
+- [SOQL Builder](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-SOQL-Builder) - For safe and dynamic query building
+- [Utilities](https://github.com/j-fischer/rflib/wiki/Utilities) - Helper classes for Strings and Collections
 
 ### Quick Reference
+
 - [Demo Project](https://github.com/j-fischer/rflib-demo) - See complete examples
 - [Ops Center Overview](https://github.com/j-fischer/rflib/wiki/Ops-Center-Overview) - Central monitoring hub
 

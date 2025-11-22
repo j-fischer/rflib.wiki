@@ -18,7 +18,7 @@ RFLIB's Feature Switch implementation is based on **Custom Metadata Types** but 
 2. **Understanding of Salesforce hierarchies**: User → Profile → Public Group → Global
 3. **System Administrator access** to create Custom Metadata records
 
-*[Screenshot Placeholder: Feature Switch Custom Metadata Type setup]*
+![Feature Switch Custom Metadata Type setup](https://github.com/j-fischer/rflib/blob/master/screenshots/Feature_Switch_CMT_Config.png 'Feature Switch Custom Metadata Type setup')
 
 ## Quick Setup Guide
 
@@ -26,7 +26,7 @@ RFLIB's Feature Switch implementation is based on **Custom Metadata Types** but 
 **Step 2:** Set the scope (User, Profile, Public Group, or Global)
 **Step 3:** Use the `rflib_FeatureSwitch` utility class to check the switch in your code
 
-*[Screenshot Placeholder: Creating a new Feature Switch record]*
+![Creating a new Feature Switch record](https://github.com/j-fischer/rflib/blob/master/screenshots/Feature_Switch_CMT_Create_Switch.png 'Creating a new Feature Switch record')
 
 ## Hierarchy Evaluation Order
 
@@ -41,8 +41,6 @@ Feature switches are evaluated in the following **hierarchical order**. The firs
 - Public Groups require **direct membership** (not role-based)
 - Multiple groups are evaluated in **alphabetical order** by `DeveloperName`
 - Default value is `false` if no configuration matches
-
-*[Screenshot Placeholder: Feature Switch hierarchy diagram]*
 
 ## Common Use Cases
 
@@ -193,8 +191,6 @@ TODAY() - Date_Listed__c > 15
 3. Confirm **Profile assignment** matches the configured profile
 4. Remember: The hierarchy goes User → Group → Profile → Global
 
-*[Screenshot Placeholder: Feature Switch troubleshooting flow]*
-
 #### Issue 2: "Switch works in sandbox but not production"
 **Common Causes:**
 - Custom Metadata not deployed to production
@@ -212,17 +208,14 @@ $CustomMetadata.rflib_Feature_Switch__mdt.Switch_API_Name.Turned_On__c
 ✅ **DO:**
 - Use descriptive switch names (`Enhanced_Search_V2` vs `Feature1`)
 - Document your switches and their purpose
-- Use Global-level switches for org-wide features
+- Use Global-level switches for org-wide features used in Formulas
 - Test switches in sandbox before production
 - Remove obsolete switches after feature rollout
 
 ❌ **DON'T:**
 - Create too many granular switches (management overhead)
-- Use switches for permanent business logic
 - Forget to clean up temporary switches
 - Rely on switches for security controls
-
-*[Screenshot Placeholder: Feature Switch management dashboard]*
 
 ---
 

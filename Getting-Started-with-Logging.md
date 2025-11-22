@@ -26,7 +26,7 @@ Before you start logging with RFLIB, ensure you have:
 
 Then INFO level messages will still be captured and cached locally, but only ERROR and FATAL messages will appear in the Ops Center dashboard. This means when an ERROR occurs, you'll see ALL the cached messages (including INFO) in the log event details, providing full context for debugging.
 
-*[Screenshot Placeholder: Logger Settings Configuration Screen]*
+![Logger Settings configuration screen](https://github.com/j-fischer/rflib/blob/main/screenshots/Logger_Settings.PNG)
 
 ---
 
@@ -404,7 +404,7 @@ For a detailed guide on installation and commands, see the [RFLIB Plugin for Sal
 2. Confirm **General Log Level** allows your messages to be cached
 3. Check if the user has access to the Ops Center
 
-*[Screenshot Placeholder: Ops Center Log Monitor with no results vs. results]*
+![Ops Center Log Monitor with no results vs. results](https://github.com/j-fischer/rflib/blob/main/screenshots/Log_Monitor_Dashboard.gif)
 
 ### Scenario 2: "My logs are cluttering Salesforce Debug Logs"
 **Solution:** Adjust **System Debug Log Level** to INFO or WARN in production environments
@@ -425,7 +425,7 @@ For a detailed guide on installation and commands, see the [RFLIB Plugin for Sal
 - INFO and above in Salesforce Debug Logs
 - WARN and above stored for long-term analysis
 
-*[Screenshot Placeholder: Logger Settings configuration example]*
+![Logger Settings configuration example](https://github.com/j-fischer/rflib/blob/main/screenshots/Logger_Settings_Edit_Dialog.PNG)
 
 ---
 
