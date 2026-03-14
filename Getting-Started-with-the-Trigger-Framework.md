@@ -189,6 +189,36 @@ Turning off all triggers can be useful when dealing with large data operations u
 
 ---
 
+#### Trigger Handlers (Single Run Only)
+
+If your trigger handler is designed to only run once per transaction and doesn't need to handle consecutive executions, you can extend the `rflib_SingleRunOnlyTriggerHandler` abstract class instead of implementing `rflib_TriggerHandler` directly. 
+
+**✨ Key Benefits:**
+- **Reduces boilerplate code**: No need to provide an empty `onConsecutiveRun` method.
+- **Built-in logging**: Automatically logs a `DEBUG` message using the Apex Logger if `onConsecutiveRun` is unexpectedly invoked.
+- **Clearer intent**: Explicitly signals that the handler is not designed for recursive or consecutive execution.
+
+**Example Implementation:**
+```apex
+public class OrderTriggerHandler extends rflib_SingleRunOnlyTriggerHandler {
+    private static final rflib_Logger LOGGER = rflib_LoggerUtil.getFactory().createLogger('OrderTriggerHandler');
+    
+    public override void run(rflib_TriggerManager.Args args) {
+        LOGGER.info('Processing orders in trigger');
+        // Your handler logic here
+        
+        // Note: The framework already takes care of logging exceptions.
+        // It is preferred that errors are allowed to bubble up because 
+        // the framework makes the handling of errors configurable.
+    }
+    
+    // The onConsecutiveRun method is already implemented by the base class.
+    // It will automatically log a debug message if triggered consecutively.
+}
+```
+
+---
+
 ## Troubleshooting & Best Practices
 
 ### Common Issues
