@@ -189,7 +189,7 @@ Turning off all triggers can be useful when dealing with large data operations u
 
 ---
 
-#### Trigger Handlers (Single Run Only)
+## Trigger Handlers (Single Run Only)
 
 If your trigger handler is designed to only run once per transaction and doesn't need to handle consecutive executions, you can extend the `rflib_SingleRunOnlyTriggerHandler` abstract class instead of implementing `rflib_TriggerHandler` directly. 
 
