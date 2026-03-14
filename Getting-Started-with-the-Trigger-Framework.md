@@ -200,8 +200,8 @@ If your trigger handler is designed to only run once per transaction and doesn't
 
 **Example Implementation:**
 ```apex
-public class OrderTriggerHandler extends rflib_SingleRunOnlyTriggerHandler {
-    private static final rflib_Logger LOGGER = rflib_LoggerUtil.getFactory().createLogger('OrderTriggerHandler');
+public class SampleTriggerHandler extends rflib_SingleRunOnlyTriggerHandler {
+    private static final rflib_Logger LOGGER = rflib_LoggerUtil.getFactory().createLogger('SampleTriggerHandler');
     
     public override void run(rflib_TriggerManager.Args args) {
         LOGGER.info('Processing orders in trigger');
