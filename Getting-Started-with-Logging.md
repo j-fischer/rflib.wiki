@@ -385,6 +385,7 @@ The **RFLIB Plugin for Salesforce CLI** simplifies logging integration by automa
 - Supports preview mode (`dry-run`) to review changes before applying them.
 - Options to format code using Prettier for consistent styling.
 - Allows selective integration, skipping conditional structures like `if/else`.
+- Provides debug commands to query logs and tune settings directly via the Salesforce REST API.
 
 #### Installation
 Run the following command to install the plugin:
