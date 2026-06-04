@@ -33,6 +33,7 @@
 ## 🔗 Integrations & Extensions
 - [Logging to AWS CloudWatch](Logging-to-AWS-CloudWatch) - Cloud monitoring
 - [Logging to Slack](Logging-to-Slack) - Slack integrations
+- [Logging to Microsoft Teams](Logging-to-Microsoft-Teams) - Teams integrations
 - [Getting Started with Pharos](Getting-Started-with-Pharos-Integration) - External analytics
 - [Outbound Callouts including the Trace ID](Outbound-Callouts-including-the-Trace-ID) - Request tracing
 
