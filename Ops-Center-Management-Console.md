@@ -2,14 +2,32 @@ The Management Console provides a centralized interface to manage operational se
 
 ## Features
 
-1. **Access Validation**: Easily identify which users do not have access to the Client Logging permission set, and who has access to the Ops Center.
-2. **Application Event Archive Job Management**: Review and manage the scheduled job for the archiving of Application Events.
-3. **Org Limits Monitoring**: Monitor real-time events and their statuses directly from the console.
-4. **`autoproc` Permission Management**: Manage permission set assignments for Salesforce's `autoproc` user. 
+1. **Log Archive Alert**: A banner at the top of the console that surfaces recent WARN, ERROR, and FATAL log events stored in the Log Archive, so issues are visible the moment you open the Ops Center.
+2. **Access Validation**: Easily identify which users do not have access to the Client Logging permission set, and who has access to the Ops Center.
+3. **Application Event Archive Job Management**: Review and manage the scheduled job for the archiving of Application Events.
+4. **Org Limits Monitoring**: Monitor real-time events and their statuses directly from the console.
+5. **`autoproc` Permission Management**: Manage permission set assignments for Salesforce's `autoproc` user. 
 
 ## Accessing the Management Console
 
 To access the Management Console, assign the `Ops Center Admin` Permission Set to relevant users. This ensures they have the appropriate level of access to manage settings within the Ops Center.
+
+## Log Archive Alert
+
+At the top of the Management Console, the **Log Archive Alert** banner provides an at-a-glance summary of recent severe log activity drawn from the Log Archive Big Object (`rflib_Logs_Archive__b`). When one or more matching records exist, the banner shows a count per level (for example, *3 ERROR, 1 FATAL in the last 24 hours*) and links directly to the **Log Monitor** tab for investigation. The banner uses a red (error) theme when ERROR or FATAL events are present and a yellow (warning) theme otherwise. If no matching records exist, the banner stays hidden, and if the lookback window is too large to summarize fully, it shows an advisory so a real alert is never silently suppressed.
+
+> **⚠️ Prerequisite — set the Archive Log Level.** The alert only reads from the Log Archive; it does **not** scan live Platform Events. For events to appear in the banner, the **Archive Log Level** in `rflib_Logger_Settings__c` (Logger Settings) must be set to a level that *encompasses* the levels the alert watches for. By default the alert looks for `WARN`, `ERROR`, and `FATAL`, so the **Archive Log Level** must be set to `WARN` (or lower) for all three to be captured. If, for example, the Archive Log Level is left at `ERROR`, only ERROR and FATAL events are written to the archive and the banner will never report WARN activity. Align the **Archive Log Level** with the alert's **Log Levels** property so nothing is silently missed. See [Logger Settings](Logger-Settings) and [Log Archive](Log-Archive) for details.
+
+![Log Archive Alert](https://github.com/j-fischer/rflib/blob/master/screenshots/Management_Console_Log_Archive_Alert.png "Log Archive Alert")
+
+The component (`rflibLogArchiveAlert`) is configurable through its App Builder properties:
+
+| Property | Default | Description |
+|---|---|---|
+| **Lookback Hours** | `24` | How far back, in hours, to scan the Log Archive for matching events. |
+| **Log Levels** | `WARN,ERROR,FATAL` | Comma-separated list of log levels that should trigger the alert. |
+
+Because the component is generic, you can add it to any App Page with different settings — for example, a 1-hour ERROR/FATAL-only banner on an operations home page.
 
 ## UI Components Overview
 

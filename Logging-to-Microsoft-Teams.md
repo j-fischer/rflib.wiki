@@ -137,6 +137,9 @@ Send Log Event to Slack  (rflib_SendLogEventSlackAction)
 Send Log Event to Teams  (rflib_SendLogEventTeamsAction)  ← runs in a new transaction
        │  ← fault skips to next step
        ▼
+Send Log Event to Google Chat  (rflib_SendLogEventGoogleChatAction)  ← runs in a new transaction
+       │  ← fault skips to next step
+       ▼
 Archive Log Event  (rflib_ArchiveLogAction)
        │  ← fault skips to next step
        ▼

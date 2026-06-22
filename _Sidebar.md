@@ -28,15 +28,15 @@
 - [Getting Started with the Trigger Framework](Getting-Started-with-the-Trigger-Framework) - Metadata-driven triggers
 - [Getting Started with Retryable Actions](Getting-Started-with-Retryable-Actions) - Reliable async processing
 - [Getting Started with HTTP Mocking](Getting-Started-with-HTTP-Mocking) - Integration testing
-- [Getting Started with Salesforce Functions](Getting-Started-with-Salesforce-Functions) - Serverless compute
+- [Node / LWR Logger](Getting-Started-with-the-Node-LWR-Logger) - Server-side Node.js / LWR logging
+- [Salesforce Functions](Getting-Started-with-Salesforce-Functions) - Serverless compute (EOL — see Node / LWR Logger)
 
 ## 🔗 Integrations & Extensions
 - [Logging to AWS CloudWatch](Logging-to-AWS-CloudWatch) - Cloud monitoring
+- [Logging to Azure App Insights](Logging-to-Azure-App-Insights) - Azure observability
+- [Logging to OpenTelemetry](Logging-to-OpenTelemetry) - OTLP/HTTP forwarding
 - [Logging to Slack](Logging-to-Slack) - Slack integrations
 - [Logging to Microsoft Teams](Logging-to-Microsoft-Teams) - Teams integrations
+- [Logging to Google Chat](Logging-to-Google-Chat) - Google Chat integrations
 - [Getting Started with Pharos](Getting-Started-with-Pharos-Integration) - External analytics
-- [Outbound Callouts including the Trace ID](Outbound-Callouts-including-the-Trace-ID) - Request tracing
-
-## ⚙️ Configuration & Management
-- [Global Config Settings](Global-Config-Settings) - System-wide settings
-- [Using RFLIB in a Managed Package](Using-RFLIB-in-a-Managed-Package) - Package development
+- [Outbound Callouts including the T

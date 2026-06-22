@@ -111,18 +111,10 @@ sf project deploy start -o <your_org_alias>
 - [Trigger Framework](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-the-Trigger-Framework) - For trigger management
 - [Retryable Actions](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Retryable-Actions) - For reliable async processing
 - [HTTP Mocking](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-HTTP-Mocking) - For advanced integration development
+- [Node / LWR Logger](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-the-Node-LWR-Logger) - For server-side logging from Node.js / Lightning Web Runtime
 - [SOQL Builder](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-SOQL-Builder) - For safe and dynamic query building
 - [Utilities](https://github.com/j-fischer/rflib/wiki/Utilities) - Helper classes for Strings and Collections
 
-### Quick Reference
+### Forward Logs to External Systems
 
-- [Demo Project](https://github.com/j-fischer/rflib-demo) - See complete examples
-- [Ops Center Overview](https://github.com/j-fischer/rflib/wiki/Ops-Center-Overview) - Central monitoring hub
-
----
-
-## Support
-
-For assistance, please refer to our [Wiki](https://github.com/j-fischer/rflib/wiki) or contact us via [GitHub issues](https://github.com/j-fischer/rflib/issues).
-
-Happy Coding!
+- [Azure App Insights](https://github.com/j-fischer/rflib/wiki/Logging-to-Azure-App-Insights), [OpenTelemetry](https://github.com/j-fischer/rflib/wiki/Logging-to-OpenTelemetry), [AWS CloudWatch](https://github.co
