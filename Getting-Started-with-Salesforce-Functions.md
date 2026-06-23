@@ -3,9 +3,10 @@
 > **Salesforce Functions reached end of life on 31 January 2025.** RFLIB's Functions integration is EOL accordingly:
 >
 > - **RFLIB npm `10.3` is the last release that targets Salesforce Functions.** It reads the `Functions_*` Logger Settings fields (`Functions_Log_Size__c`, `Functions_Compute_Log_Level__c`, `Functions_Server_Log_Level__c`) and uses the `rflib.createLogger(context, computeLogger, name)` signature documented on this page.
-> - **From RFLIB npm `11.0.0` the Functions logger is removed.** The npm package is repurposed into a runtime-agnostic Node.js / Lightning Web Runtime (LWR) logger that reads the standard `Client_*` Logger Settings and takes an injected data adapter. The `Functions_*` Logger Settings fields are removed from the managed packages in that line.
+> - **From RFLIB `11.0.0` the Functions logger is removed.** The npm package is repurposed into a runtime-agnostic Node.js / Lightning Web Runtime (LWR) logger that reads the standard `Client_*` Logger Settings and takes an injected data adapter. The three `Functions_*` Logger Settings fields — deprecated back in `7.2.0` — are **hard-deleted from subscriber orgs when you upgrade the managed package to the 11.x line.**
+> - **If you still rely on the Salesforce Functions logger, remain on the RFLIB `10.x` line.** Do not upgrade those orgs to `11.x`, as the upgrade removes the `Functions_*` fields the logger depends on.
 >
-> This page is retained as a reference for orgs still running Functions on RFLIB `10.3` or earlier. For new server-side logging, see **[Getting Started with the Node / LWR Logger](Getting-Started-with-the-Node-LWR-Logger)**.
+> This page is retained as a reference for orgs still running Functions on RFLIB `10.x`. For new server-side logging, see **[Getting Started with the Node / LWR Logger](Getting-Started-with-the-Node-LWR-Logger)**.
 
 Starting with version 3.1, RFLIB is available as an NPM package for use with Salesforce Functions supporting Javscript and TypeScript for NodeJS. 
 
@@ -52,8 +53,3 @@ import rflib from "rflib"; // Imports the module
 // Note how the "logger" (Salesforce standard) was renamed to "computeLogger"
 export default async function (event, context, computeLogger) { 
   const logger = rflib.createLogger(context, computeLogger, 'my-js-function-name'); // Create an RFLIB logger instance
-
-  logger.info(`Invoked Function with payload ${JSON.stringify(event.data || {})}`);
-
-  const appEventLogger = rflib.createApplicationEventLogger(context, computeLogger); // using NPM module RFLIB v5.0.1
-  appEventLogger.logApplicationEvent('my-event-name', null /* relatedR
