@@ -13,11 +13,50 @@ Retryable Actions have multiple stages (transactions) during their execution:
 
 Each stage is consists of the following: 
 
-1. An event occurs that triggers a Retryable Action. This could be the update to a record, i.e. the Status of an Order to go from "Pending" to "Approved". The handler for the event will create a `Retryable_Action__e` platform event record and submit it. The record will contain an Action name, Record ID and optionally some additional information. I have used the Retryable Action Platform Event to include an entire set of records serialized as JSON, so that than Update on those records can be performed asynchronously. 
+1. An event occurs that triggers a Retryable Action. This could be the update to a record, i.e. the Status of an Order to go from "Pending" to "Approved". The handler for the event will create a `rflib_Retryable_Action__e` (or `rflib_Retryable_Action_After_Commit__e`, see below) platform event record and submit it. The record will contain an Action name, Record ID and optionally some additional information. I have used the Retryable Action Platform Event to include an entire set of records serialized as JSON, so that than Update on those records can be performed asynchronously. 
 
-2. When the `Retryable_Action__e` is fired, a trigger is invoked that will look at the Retryable Action Configuration Custom Metadata object for registered Handlers. Each handler is an Apex class that implements the `rflib_RetryableActionHandler` interface. Each registered handler for a given action will be invoked with the batch of records for the given event. 
+2. When the event is fired, a trigger is invoked that will look at the Retryable Action Configuration Custom Metadata object for registered Handlers. Each handler is an Apex class that implements the `rflib_RetryableActionHandler` interface. Each registered handler for a given action will be invoked with the batch of records for the given event. 
 
 3. Should there be an error with any record in the batch, the framework with catch the exception, log it, and then throw an `EventBus.RetryableException` that will terminate the entire batch and mark it for a retry. This process can repeat up to 8 times after which the batch is considered failed. RFLIB will start logging `WARN` messages at the 6th attempt, so that the operations team can be notified. 
+
+## Publish Immediately vs. Publish After Commit
+
+RFLIB-TF ships two Platform Events for Retryable Actions. Both share the same fields, the same `rflib_Retryable_Action_Config__mdt` configuration, the same handler interface, the same retry behavior, and the same `rflib_Disable_All_Retryable_Actions` feature switch — they only differ in when the event is delivered relative to the publishing transaction:
+
+* **`rflib_Retryable_Action__e`** uses Salesforce's default `Publish Immediately` behavior. The event is delivered to subscribers even if the publishing transaction is later rolled back. Use this when the action does not depend on the publishing transaction's records being committed.
+* **`rflib_Retryable_Action_After_Commit__e`** uses `Publish After Commit` behavior. The event is only delivered once the publishing transaction has committed successfully. Use this when your handler looks up or relies on records from the publishing transaction, e.g. a record lookup by ID that would otherwise race the commit. See Salesforce's [Considerations for Firing Events After the Transaction Is Committed](https://developer.salesforce.com/docs/atlas.en-us.platform_events.meta/platform_events/platform_events_subscribe_apex_refire.htm) for background.
+
+Publish whichever event fits your use case; no other configuration is required to switch between them.
+
+## The `rflib_RetryableAction` Wrapper
+
+> **Breaking change:** As of RFLIB-TF 4.0.0, `rflib_RetryableActionHandler.execute()` receives a `List<rflib_RetryableAction>` instead of a `List<rflib_Retryable_Action__e>`.
+
+Because handlers can now receive either event type, RFLIB introduces `rflib_RetryableAction`, a read-only data object that wraps either Platform Event and exposes a single, event-agnostic API:
+
+* `Action`, `Record_ID`, `Additional_Record_ID`, `Additional_Details` — the custom fields, named after their field API names but **without** the `__c` suffix (Apex does not allow consecutive underscores in identifiers).
+* `ReplayId`, `EventUuid` — the standard Platform Event fields.
+* `event` — the raw underlying `SObject` (either `rflib_Retryable_Action__e` or `rflib_Retryable_Action_After_Commit__e`), in case a handler needs to branch on the concrete event type.
+
+To migrate an existing handler, update the `execute()` signature and drop the `__c` suffix from field access:
+
+```
+// Before
+public void execute(List<rflib_Retryable_Action__e> actions) {
+    for (rflib_Retryable_Action__e evt : actions) {
+        String recordId = evt.Record_ID__c;
+        ...
+    }
+}
+
+// After
+public void execute(List<rflib_RetryableAction> actions) {
+    for (rflib_RetryableAction action : actions) {
+        String recordId = action.Record_ID;
+        ...
+    }
+}
+```
 
 ## Consideration and Best Practices
 
@@ -66,7 +105,7 @@ public class rflib_ImportDataActionHandler implements rflib_RetryableActionHandl
 
     private static final rflib_Logger LOGGER = rflib_LoggerUtil.getFactory().createLogger('rflib_ImportDataActionHandler');
 
-    public void execute(List<rflib_Retryable_Action__e> actions) {
+    public void execute(List<rflib_RetryableAction> actions) {
         LOGGER.info('Executing import action.');
         try {
             LOGGER.info('importSampleData()');
