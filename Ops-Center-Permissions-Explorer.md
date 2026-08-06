@@ -42,6 +42,28 @@ When searching for the permissions of specific users, there is a slightly differ
 
 Just like the standard modes, it is possible to export the user's permission. However, the file name will only contain the user's Salesforce record ID, not the name. Last, one can change the number of records to be displayed on the page.  
 
+### Fields Without FLS (RFLIB 11.2 or later)
+
+Salesforce only stores a `FieldPermissions` record when a Profile or Permission Set grants Read or Edit access on a field whose access Field Level Security can control. Fields that it cannot control never show up in the permission records at all. This includes required custom fields, master-detail fields and standard system fields such as `Name`, `OwnerId`, `CreatedById` and `LastModifiedById`. A field missing from the results was therefore ambiguous: it could mean that there is no access, or that the field is simply not governed by FLS.
+
+All four field permission views, meaning Profiles, Permission Sets, Permission Set Groups and a User, provide a `Fields Without FLS` menu to resolve that ambiguity. The menu offers `Hidden`, which is the default, and `Shown`.
+
+![Fields Without FLS menu](https://github.com/j-fischer/rflib/blob/master/screenshots/Permission_Explorer_Fields_Without_FLS_Menu.png 'Fields Without FLS menu')
+
+When set to `Shown`, Permission Explorer lists those fields for every object that is already part of the current results. Read access is reported as `true`, because such a field is readable whenever the object itself is readable. Edit access reflects whether the field can be written at all, so `CreatedById` is displayed as not editable while `Name` is displayed as editable. These rows are rendered muted and in italics to set them apart from the permissions that are actually stored in the org.
+
+![Fields that Field Level Security cannot control](https://github.com/j-fischer/rflib/blob/master/screenshots/Permission_Explorer_Fields_Without_FLS.png 'Fields without FLS shown in the table')
+
+A few details are worth keeping in mind:
+
+* Field metadata is only retrieved for the objects that are already listed in the current results. An object without a single stored field permission does not contribute any rows.
+* The view returns to `Hidden` whenever the Permission Type changes or the page is reloaded.
+* In larger orgs, these fields can add a substantial number of rows. Permission Explorer asks for confirmation before adding more than 50,000 rows to the table.
+
+The CSV export includes these fields whenever they are shown. Exports of field permissions also contain a trailing `FLS CONTROLLED` column, which is `true` for a stored field permission and `false` for a field that Field Level Security cannot control.
+
+The mode the menu starts in can be configured with the `Permissions_Explorer_Show_Fields_Without_FLS` Global Setting. Setting it to `TRUE` makes every field permission view load these fields automatically as soon as the permission records have finished loading. If the setting is missing or holds any other value, the fields stay hidden. Either way, the menu still switches the current view at any time. See [Global Config Settings](Global-Config-Settings) for details.
+
 ## Apex Cursor (beta) Support (RFLIB 7.0 or later)
 
 Starting with RFLIB 7.0, the Ops-Center Permissions Explorer leverages the Apex Cursor feature **(beta)** to improve performance and reduce complexity when working with larger orgs. The Apex Cursor allows querying and paginating through large datasets (50,000+ records) more efficiently, eliminating the need for complex query logic or handling governor limits. This ensures a smoother experience when exploring permissions in large environments.
