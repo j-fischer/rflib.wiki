@@ -30,7 +30,7 @@ Publish whichever event fits your use case; no other configuration is required t
 
 ## The `rflib_RetryableAction` Wrapper
 
-> **Breaking change:** As of RFLIB-TF 4.0.0, `rflib_RetryableActionHandler.execute()` receives a `List<rflib_RetryableAction>` instead of a `List<rflib_Retryable_Action__e>`. If you already have handlers in an org, the code change below is only half the work — the package upgrade itself will fail unless you follow the deployment sequence in [Upgrading to RFLIB-TF 4.0.0](#upgrading-to-rflib-tf-400).
+> **Breaking change:** As of RFLIB-TF 4.0.0, `rflib_RetryableActionHandler.execute()` receives a `List<rflib_RetryableAction>` instead of a `List<rflib_Retryable_Action__e>`. Existing handlers need a code change **and** a phased deployment — see [Upgrading to RFLIB-TF 4.0.0](#upgrading-to-rflib-tf-400).
 
 Because handlers can now receive either event type, RFLIB introduces `rflib_RetryableAction`, a read-only data object that wraps either Platform Event and exposes a single, event-agnostic API:
 
@@ -38,9 +38,14 @@ Because handlers can now receive either event type, RFLIB introduces `rflib_Retr
 * `ReplayId`, `EventUuid` — the standard Platform Event fields.
 * `event` — the raw underlying `SObject` (either `rflib_Retryable_Action__e` or `rflib_Retryable_Action_After_Commit__e`), in case a handler needs to branch on the concrete event type.
 
+Two constructs let you create instances, which is mostly useful in unit tests:
+
+* `new rflib_RetryableAction(SObject evt)` — wraps a single event of either type.
+* `rflib_RetryableAction.fromEvents(List<SObject> events)` — wraps a whole list in one call.
+
 To migrate an existing handler, update the `execute()` signature and drop the `__c` suffix from field access:
 
-```
+```apex
 // Before
 public void execute(List<rflib_Retryable_Action__e> actions) {
     for (rflib_Retryable_Action__e evt : actions) {
@@ -60,20 +65,147 @@ public void execute(List<rflib_RetryableAction> actions) {
 
 ## Upgrading to RFLIB-TF 4.0.0
 
-> ### ⚠️ The upgrade cannot be done in a single step
+### What actually changes in your code
+
+The entire migration is three mechanical edits:
+
+| # | Where | Change |
+|---|-------|--------|
+| 1 | Handler `execute()` signature | `List<rflib_Retryable_Action__e>` → `List<rflib_RetryableAction>` |
+| 2 | Field access inside the body | drop the `__c` suffix: `evt.Record_ID__c` → `action.Record_ID` |
+| 3 | `rflib_RetryableActionManager.dispatch(Map<...>)` call sites, if you have any | map value type → `List<rflib_RetryableAction>` |
+
+Everything else in this section exists for one reason: **those edits cannot be deployed in the same step as the package install.** The runbook below splits them into a "before" edit and an "after" edit around the install.
+
+### The runbook at a glance
+
+| Step | What you do | Where |
+|------|-------------|-------|
+| 0 | Find every handler, mock, and `dispatch()` call site | repo + org |
+| 1 | Stop the publishers and let the event bus drain | your code / automation |
+| 2 | Deactivate the `rflib_Retryable_Action_Config__mdt` records | Setup or metadata deploy |
+| 3 | **Edit #1:** delete the `implements` clause from your handlers | Apex deploy |
+| 4 | Install RFLIB, RFLIB-FS, RFLIB-TF (in that order) | `sf package install` |
+| 5 | **Edit #2:** restore `implements` with the new signature | Apex deploy |
+| 6 | Reactivate the config records, restart publishers, verify | Setup + smoke test |
+
+Plan Steps 1–6 as a single maintenance window, and rehearse the whole sequence in a sandbox that matches your production package versions first. Adopting `Publish After Commit` is optional and belongs in a **later** release — see the section after the runbook.
+
+> ### ⚠️ Why this takes two deploys
 >
-> If your org already has classes implementing `rflib_RetryableActionHandler`, you cannot simply install RFLIB-TF 4.0.0, and you cannot simply update your code first either:
->
-> - **Upgrading first fails.** Installing a package compiles all Apex in the org. Your existing handler no longer satisfies the changed interface, so the install fails on a dependent-class compile error and rolls back.
-> - **Updating the code first fails.** `rflib_RetryableAction` does not exist in the org until RFLIB-TF 4.0.0 is installed, so a handler using the new signature will not compile.
->
-> The way out is to **temporarily remove the compile-time dependency**: unimplement the interface, upgrade the package, then re-implement it against the new signature. Plan this as a maintenance window.
+> Installing a package recompiles **all** Apex in the org. Your existing handler no longer satisfies the changed interface, so the install fails on a dependent-class compile error and rolls back. You also cannot fix the code first, because `rflib_RetryableAction` does not exist in the org until RFLIB-TF 4.0.0 is installed. Step 3 breaks the compile-time dependency so the install can succeed; Step 5 puts it back.
 >
 > **Do not** work around this by creating your own placeholder class named `rflib_RetryableAction`. RFLIB is an unlocked package **without a namespace**, so a subscriber-owned class of that name collides with the package's own class and the install will fail.
 
-### Before you start
+### Step 0: Find everything that needs to change
 
-**1. Upgrade the packages RFLIB-TF depends on, in this order.** RFLIB-TF 4.0.0 also raised its dependency floors, so this is a multi-package release:
+Search your repository:
+
+```bash
+grep -rn "rflib_RetryableActionHandler\|rflib_Retryable_Action__e\|rflib_RetryableActionManager.dispatch" force-app/
+```
+
+Then check the org, because the configuration is what the framework actually instantiates — a handler registered there but missing from your repo will still break the install:
+
+```bash
+sf data query -q "SELECT Class_Name__c, Action_Name__c, Active__c FROM rflib_Retryable_Action_Config__mdt" -o <your_org_alias>
+```
+
+Without the CLI: **Setup → Custom Metadata Types → Retryable Action Config → Manage Records**.
+
+You are looking for four things:
+
+* handler classes that implement `rflib_RetryableActionHandler`
+* `@IsTest` mock classes that implement the same interface
+* Apex tests that build `rflib_Retryable_Action__e` records and call `execute()` directly
+* any code calling `rflib_RetryableActionManager.dispatch(...)`
+
+### Step 1: Stop the publishers
+
+Stop whatever publishes your Retryable Action events — Apex, Flow, integration users — and let the event bus drain.
+
+> **Disabling handlers discards actions, it does not queue them.** With no active handler configured (or with the `rflib_Disable_All_Retryable_Actions` feature switch on), the trigger still consumes the event and completes successfully. Nothing is retried and nothing is replayed, so any action published during the migration window is lost.
+
+### Step 2: Deactivate the configuration records
+
+Set `Active__c` to `false` on every `rflib_Retryable_Action_Config__mdt` record for the handlers you are migrating. These are Custom Metadata records, so you have two options:
+
+* **Setup:** **Setup → Custom Metadata Types → Retryable Action Config → Manage Records →** open each record and uncheck **Active**.
+* **Metadata deploy:** flip the value in the `.md-meta.xml` file and deploy it.
+
+```xml
+<values>
+    <field>Active__c</field>
+    <value xsi:type="xsd:boolean">false</value>
+</values>
+```
+
+**Do this before Step 3.** The framework resolves handlers by class name and casts the instance to the interface:
+
+```apex
+// rflib_RetryableActionManager, getHandlers()
+rflib_RetryableActionHandler handler = (rflib_RetryableActionHandler) handlerType.newInstance();
+```
+
+That cast sits **outside** the try/catch that guards handler execution, so once Step 3 removes the `implements` clause, an incoming event would throw an uncaught `TypeException` out of the trigger. Deactivating the configuration first means the class is never looked up at all.
+
+### Step 3: Edit #1 — remove the `implements` clause
+
+Deploy your handler classes with `implements rflib_RetryableActionHandler` deleted. **Keep the class and its entire method body** — do not delete the class, because a destructive deploy is slower and harder to reverse.
+
+```apex
+// Before — what is in your org today
+public class OrderSyncActionHandler implements rflib_RetryableActionHandler {
+
+    private static final rflib_Logger LOGGER = rflib_LoggerUtil.getFactory().createLogger('OrderSyncActionHandler');
+
+    public void execute(List<rflib_Retryable_Action__e> actions) {
+        List<String> orderIds = new List<String>();
+        for (rflib_Retryable_Action__e evt : actions) {
+            LOGGER.info('Syncing order {0}', new Object[] { evt.Record_ID__c });
+            orderIds.add(evt.Record_ID__c);
+        }
+        OrderSyncService.send(orderIds);
+    }
+}
+```
+
+```apex
+// Deploy this temporarily, before the package upgrade.
+// Exactly one clause is deleted; the body is untouched.
+public class OrderSyncActionHandler {
+
+    private static final rflib_Logger LOGGER = rflib_LoggerUtil.getFactory().createLogger('OrderSyncActionHandler');
+
+    public void execute(List<rflib_Retryable_Action__e> actions) {
+        List<String> orderIds = new List<String>();
+        for (rflib_Retryable_Action__e evt : actions) {
+            LOGGER.info('Syncing order {0}', new Object[] { evt.Record_ID__c });
+            orderIds.add(evt.Record_ID__c);
+        }
+        OrderSyncService.send(orderIds);
+    }
+}
+```
+
+Do the same for your `@IsTest` mocks:
+
+```apex
+@IsTest
+public class MockOrderSyncHandler {          // 'implements rflib_RetryableActionHandler' removed
+    ...
+}
+```
+
+```bash
+sf project deploy start -d force-app -o <your_org_alias>
+```
+
+After this deploy, nothing in the org references `rflib_RetryableActionHandler` and the package upgrade can compile.
+
+### Step 4: Install the packages
+
+RFLIB-TF 4.0.0 also raised its dependency floors, so this is a multi-package release. Install in this order:
 
 | Order | Package | Minimum version required by RFLIB-TF 4.0.0 |
 |-------|---------|--------------------------------------------|
@@ -81,76 +213,93 @@ public void execute(List<rflib_RetryableAction> actions) {
 | 2 | RFLIB-FS | `4.0.0` |
 | 3 | RFLIB-TF | `4.0.0` |
 
-Note that the RFLIB `11.x` line carries its own breaking changes — see the [CHANGELOG](https://github.com/j-fischer/rflib/blob/master/CHANGELOG.md) and, if you still use the Salesforce Functions logger, [Getting Started with Salesforce Functions](Getting-Started-with-Salesforce-Functions).
-
-**2. Inventory everything that depends on the changed types:**
-
-```bash
-grep -rn "rflib_RetryableActionHandler\|rflib_Retryable_Action__e\|RetryableActionManager.dispatch" force-app/
-```
-
-Look for handler classes, Apex tests that call `execute()` directly, test mocks that implement the interface, and any code calling `rflib_RetryableActionManager.dispatch(...)`.
-
-**3. Rehearse the full sequence in a sandbox** that matches your production package versions. This is the step that actually removes the risk.
-
-### Step 1: Quiesce the actions
-
-Stop the publishers of your Retryable Action events and let the event bus drain, then set `Active__c` to `false` on the `rflib_Retryable_Action_Config__mdt` records for the handlers you are migrating.
-
-> **Stopping the handlers does not queue the actions — it discards them.** When no active handler is configured for an action (or when the `rflib_Disable_All_Retryable_Actions` feature switch is on), the trigger still consumes the event and completes without an error. Nothing is retried and nothing is replayed. Any action published during the migration window is lost, so the publishers must genuinely be stopped, not just the handlers disabled.
-
-Deactivating the configuration **before** Step 2 also matters for a second reason: it stops the framework from instantiating and casting a class that no longer implements the interface.
-
-### Step 2: Remove the interface from your handlers
-
-Deploy your handler classes with the `implements` clause removed. Keep the class and its method body — do not delete the class, as a destructive deploy is slower and harder to reverse.
-
-```apex
-// Deploy this temporarily, before the package upgrade
-public class AccountSyncHandler {                       // 'implements rflib_RetryableActionHandler' removed
-
-    public void execute(List<rflib_Retryable_Action__e> actions) {   // body unchanged
-        ...
-    }
-}
-```
-
-Do the same for any Apex test mocks that implement the interface. After this deploy, nothing in the org references `rflib_RetryableActionHandler` and the package upgrade can compile.
-
-### Step 3: Install the packages
-
 ```bash
 sf package install --package <RFLIB_package_version_id> -w 20 -o <your_org_alias>
 sf package install --package <RFLIB-FS_package_version_id> -w 20 -o <your_org_alias>
 sf package install --package <RFLIB-TF_package_version_id> -w 20 -o <your_org_alias>
 ```
 
-### Step 4: Migrate the handlers
+The version IDs and install links for each release are in the [CHANGELOG](https://github.com/j-fischer/rflib/blob/master/CHANGELOG.md). Note that the RFLIB `11.x` line carries its own breaking changes — if you still use the Salesforce Functions logger, read [Getting Started with Salesforce Functions](Getting-Started-with-Salesforce-Functions) before going past `10.x`.
 
-Re-add the `implements` clause with the new signature, as shown in [The `rflib_RetryableAction` Wrapper](#the-rflib_retryableaction-wrapper) above.
+**If the install fails, you are not stuck.** The org is still on the pre-4.0.0 package and your handler bodies are intact: re-add the old `implements` clause, redeploy, reactivate the configuration records from Step 2, and you are back where you started.
 
-Unit tests migrate cleanly because `rflib_RetryableAction` has a public constructor that takes either event type:
+### Step 5: Edit #2 — restore `implements` with the new signature
+
+Same class as Step 3, now in its final form. Two things change: the parameter type, and the `__c` suffixes.
+
+```apex
+// Deploy this after the package upgrade
+public class OrderSyncActionHandler implements rflib_RetryableActionHandler {
+
+    private static final rflib_Logger LOGGER = rflib_LoggerUtil.getFactory().createLogger('OrderSyncActionHandler');
+
+    public void execute(List<rflib_RetryableAction> actions) {
+        List<String> orderIds = new List<String>();
+        for (rflib_RetryableAction action : actions) {
+            LOGGER.info('Syncing order {0}', new Object[] { action.Record_ID });
+            orderIds.add(action.Record_ID);
+        }
+        OrderSyncService.send(orderIds);
+    }
+}
+```
+
+**Find and replace inside the body:**
+
+| Before | After |
+|--------|-------|
+| `evt.Action__c` | `action.Action` |
+| `evt.Record_ID__c` | `action.Record_ID` |
+| `evt.Additional_Record_ID__c` | `action.Additional_Record_ID` |
+| `evt.Additional_Details__c` | `action.Additional_Details` |
+| `evt.ReplayId` | `action.ReplayId` (name unchanged) |
+| `evt.EventUuid` | `action.EventUuid` (name unchanged) |
+| the event record itself | `action.event` |
+
+**If the body is large and you would rather not touch it,** keep your existing method and add a thin adapter:
+
+```apex
+public void execute(List<rflib_RetryableAction> actions) {
+    List<rflib_Retryable_Action__e> events = new List<rflib_Retryable_Action__e>();
+    for (rflib_RetryableAction action : actions) {
+        events.add((rflib_Retryable_Action__e) action.event);
+    }
+    executeLegacy(events);      // your original, unchanged method
+}
+```
+
+This only works while you publish `rflib_Retryable_Action__e`; the cast throws once the same action is published as `rflib_Retryable_Action_After_Commit__e`. Treat it as a bridge, not a destination.
+
+**Update your unit tests.** `rflib_RetryableAction` can be built directly from either event type, so tests stay close to what they were:
 
 ```apex
 @IsTest
 static void testExecute() {
-    List<rflib_RetryableAction> actions = new List<rflib_RetryableAction> {
-        new rflib_RetryableAction(new rflib_Retryable_Action__e(
-            Action__c = 'AsyncDataImport',
-            Record_ID__c = someRecordId
-        ))
-    };
+    List<rflib_RetryableAction> actions = rflib_RetryableAction.fromEvents(new List<SObject> {
+        new rflib_Retryable_Action__e(Action__c = 'OrderSync', Record_ID__c = orderId)
+    });
 
-    new AccountSyncHandler().execute(actions);
+    new OrderSyncActionHandler().execute(actions);
     ...
 }
 ```
 
-### Step 5: Reactivate and verify
+For a single action, `new rflib_RetryableAction(new rflib_Retryable_Action__e(...))` works just as well. Restore the `implements` clause on your mocks at the same time, with the new signature.
 
-Set `Active__c` back to `true` on the configuration records, re-enable your publishers, and verify an end-to-end action execution before closing the window.
+**Update `dispatch()` call sites,** if Step 0 found any:
 
-### Step 6: Adopt `Publish After Commit` (optional, and as a separate release)
+* `dispatch(Map<String, List<rflib_Retryable_Action__e>>)` is now `dispatch(Map<String, List<rflib_RetryableAction>>)`. Apex generics are not covariant for `Map`, so these call sites **must** be updated or they will not compile.
+* `dispatch(List<rflib_Retryable_Action__e>)` is now `dispatch(List<SObject>)`. Existing call sites keep compiling, because Apex allows a `List` of a concrete SObject type where a `List<SObject>` is expected.
+
+> **Tip:** prepare this branch *before* the maintenance window. Steps 3 and 5 are the same files in two states, so having both commits ready turns the window into two deploys and an install instead of an editing session.
+
+### Step 6: Reactivate and verify
+
+1. Set `Active__c` back to `true` on the configuration records (same two options as Step 2).
+2. Re-enable your publishers.
+3. Publish one action end to end and confirm the handler ran — the `rflib_RetryableActionManager` log statements show up in the Log Monitor.
+
+## Adopting `Publish After Commit` (optional, later release)
 
 Once you are back on a working 4.0.0 baseline, switching an action to the after-commit event is a one-line change at each publish site, with no configuration, handler, or feature switch change:
 
@@ -170,14 +319,7 @@ Both events can be published side by side, so you can cut over one action at a t
 >
 > Subscribing needs nothing either: the RFLIB trigger runs as the Automated Process entity, or as the user configured through [Platform Event Subscriber Configuration](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_platformeventsubscriberconfig.htm).
 
-Keep this step in its own release. Steps 1–5 are high-risk but behavior-neutral; the switch to after-commit publishing is low-risk but changes delivery timing. Separating them keeps a failure unambiguous.
-
-### Other API changes in 4.0.0
-
-`rflib_RetryableActionManager.dispatch()` changed as well, which affects code that invokes actions directly:
-
-* `dispatch(Map<String, List<rflib_Retryable_Action__e>>)` is now `dispatch(Map<String, List<rflib_RetryableAction>>)`. Apex generics are not covariant for `Map`, so these call sites **must** be updated as part of Step 4.
-* `dispatch(List<rflib_Retryable_Action__e>)` is now `dispatch(List<SObject>)`. Existing call sites keep compiling, because Apex allows a `List` of a concrete SObject type where a `List<SObject>` is expected.
+Keep this in its own release. The upgrade runbook is high-risk but behavior-neutral; the switch to after-commit publishing is low-risk but changes delivery timing. Separating them keeps a failure unambiguous.
 
 ## Consideration and Best Practices
 
@@ -195,7 +337,7 @@ Here are some samples for the use of the framework. You can find all of these in
 
 ### Sample Configuration
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
     <label>rflib_ImportDataActionHandler</label>
@@ -221,7 +363,7 @@ Here are some samples for the use of the framework. You can find all of these in
 
 ### Sample Handler
 
-```
+```apex
 public class rflib_ImportDataActionHandler implements rflib_RetryableActionHandler {
 
     private static final rflib_Logger LOGGER = rflib_LoggerUtil.getFactory().createLogger('rflib_ImportDataActionHandler');
