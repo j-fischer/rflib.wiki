@@ -430,6 +430,14 @@ For a detailed guide on installation and commands, see the [RFLIB Plugin for Sal
 
 ---
 
+## Salesforce Diagnostics as Log Events
+
+Not every failure worth knowing about comes from code you instrumented. Since **RFLIB 11.3**, RFLIB also subscribes to the diagnostic Platform Events that Salesforce publishes on its own — batch Apex errors, screen flow errors, and platform status alerts — and reports each of them as a log event at `FATAL` with the log source `Platform`. They appear in the Log Monitor, are archived, and trigger the same notifications and forwarders as your own logs.
+
+This is on by default after the upgrade. See [Getting Started with Platform Diagnostics](Getting-Started-with-Platform-Diagnostics) for what is captured and how to turn a source off.
+
+---
+
 ## Next Steps
 
 1. **Configure Logger Settings**: Start with the [recommended values](Logger-Settings) for your environment
@@ -440,4 +448,5 @@ For a detailed guide on installation and commands, see the [RFLIB Plugin for Sal
 **Related Topics:**
 - [Logger Settings Detailed Guide](Logger-Settings)
 - [Ops Center Log Monitor](Ops-Center-Logging-Dashboard)
+- [Platform Diagnostics](Getting-Started-with-Platform-Diagnostics)
 - [Masking Sensitive Data](Masking-Log-Messages)

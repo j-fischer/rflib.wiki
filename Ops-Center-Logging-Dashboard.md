@@ -35,12 +35,13 @@ See the [Log Archive](https://github.com/j-fischer/rflib/wiki/Log-Archive) for m
 
 #### Log Event List Filters
 
-The search row above the log table lets you zero in on the events that matter before you open the viewer:
+The log table lists Date, Created By, Request ID, Level, Context, and — since 11.3 — **Source**. The search row above the table lets you zero in on the events that matter before you open the viewer:
 
 - **Created by** – Filters on the `CreatedById` stored with the event. Paste the 18-character User Id or a prefix to focus on a specific integration or automation user.
 - **Request ID** – Accepts any portion of the Salesforce request identifier so you can align the event with Apex debug logs or platform trace sessions.
 - **Context** – Matches the custom context string that your logging code supplies (for example, flow API names or integration job labels).
 - **Level** – Narrows the list to a single log level (`ERROR`, `WARN`, `INFO`, etc.). Because the filter is case-sensitive, use the exact value emitted in your log statements.
+- **Source** – Filters on the log source that produced the event (`Apex`, `Flow`, `LWC`, `Aura`, `OmniStudio`, or `Platform`). Enter `Platform` to isolate the Salesforce diagnostics reported by [Platform Diagnostics](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Platform-Diagnostics). The column and the filter were added in 11.3; records archived by earlier versions have no log source, so they show a blank Source and are excluded whenever the filter is set.
 - **Log messages** – Searches inside the serialized message payload so you can spot keywords or error codes embedded in the log line.
 
 ![Left column filters and paginator controls](https://github.com/j-fischer/rflib/blob/master/screenshots/Log_Monitor_List_Filters.png 'List filters and pagination')
@@ -53,6 +54,7 @@ Type into one or more fields, then press **Enter** or click **Search** to apply 
 - **Clear Logs** – Clears the in-memory event list without changing the active mode. Helpful if you want a clean slate while staying connected.
 - **Toggle Panel** – The `utility:toggle_panel_left` icon hides the log list so you can dedicate the screen to the details panel. Clicking again restores the split view. The button is disabled until a log entry is selected.
 - **Field Visibility menu** – The gear icon on the right toggles columns inside the detail viewer (date, log level, created by, request ID, context). Choices persist for the browser session thanks to `sessionStorage`.
+- **Export to CSV** – Writes the currently filtered result set to a CSV file with the columns Date, Created By, Request ID, Level, Context, Source, and Log Messages. The Source column was added in 11.3; it is empty for archived records written by earlier versions. Log messages longer than 32,000 characters are cut from the beginning and marked with a `[TRUNCATED] ...` prefix, so the trailing exception detail is preserved.
 - **Paginator** – Appears below the log list and supports first/previous/next/last navigation through the current result set.
 
 ![Log monitor header toolbar with toggle, clear logs, and settings buttons called out](https://github.com/j-fischer/rflib/blob/master/screenshots/Log_Monitor_Actions.png 'Toolbar actions')
@@ -62,9 +64,9 @@ Type into one or more fields, then press **Enter** or click **Search** to apply 
 Selecting a row opens the **rflibLogEventViewer** on the right-hand side:
 
 - **Download menu** – The download button exports the RFLIB log payload. When Apex debug logs are linked to the request ID they appear as additional entries in the menu; otherwise the viewer surfaces a disabled “No Debug Logs Available” option.
-- **Log Event tab** – Shows created date, user context, and the formatted log messages. The field visibility settings mentioned above drive which metadata is shown inline.
+- **Log Event tab** – Shows created date, user context, the log source, and the formatted log messages. The field visibility settings mentioned above drive which metadata is shown inline.
 - **Platform Info tab** – Displays key/value diagnostics gathered at emit time (for example, transaction context and org metadata) in a sortable-style table.
-- **Stacktrace tab** – Surfaces the raw stacktrace captured with the event for quick root-cause review.
+- **Stacktrace tab** – Surfaces the raw stacktrace captured with the event for quick root-cause review. Events without one — including records archived before 11.3, which did not store the stacktrace — report “No stacktrace available.”
 - **Viewer actions** – Within the card header you can also close the viewer (returning to the “No Log Event Selected” card) or toggle fullscreen via the same panel toggle button.
 
 ![Log event viewer showing the Log Event tab with rich log message details](https://github.com/j-fischer/rflib/blob/master/screenshots/Log_Monitor_Event_Viewer.png 'Log Event tab')

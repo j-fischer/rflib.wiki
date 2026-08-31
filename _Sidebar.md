@@ -12,6 +12,7 @@
 - [Logger Settings](Logger-Settings) - Detailed configuration
 - [Log Archive](Log-Archive) - Long-term storage
 - [Using Log Aggregation](Getting-Started-with-Log-Aggregation) - Trend analysis
+- [Platform Diagnostics](Getting-Started-with-Platform-Diagnostics) - Salesforce failures as log events
 - [Using the Log Timer](Getting-Started-with-the-Log-Timer) - Performance tracking
 - [Masking Log Messages](Masking-Log-Messages) - Security & privacy
 - [Logging in OmniStudio](Getting-Started-with-Logging-in-OmniStudio) - OmniStudio integration
@@ -39,4 +40,11 @@
 - [Logging to Microsoft Teams](Logging-to-Microsoft-Teams) - Teams integrations
 - [Logging to Google Chat](Logging-to-Google-Chat) - Google Chat integrations
 - [Getting Started with Pharos](Getting-Started-with-Pharos-Integration) - External analytics
-- [Outbound Callouts including the T
+- [Outbound Callouts including the Trace ID](Outbound-Callouts-including-the-Trace-ID) - Request tracing
+
+## ⚙️ Configuration & Management
+- [Global Config Settings](Global-Config-Settings) - System-wide settings
+- [Logger Settings](Logger-Settings) - Log level configuration
+- [Using RFLIB in a Managed Package](Using-RFLIB-in-a-Managed-Package) - Package development
+- [Utilities](Utilities) - String and collection helpers
+- [SOQL Builder](Getting-Started-with-SOQL-Builder) - Safe, dynamic queries

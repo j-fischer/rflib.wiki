@@ -48,7 +48,7 @@ Because the component is generic, you can add it to any App Page with different 
    - **Streaming API Concurrent Clients**: Monitors concurrent client connections for the streaming API.
    - **Daily API Requests**: Displays daily API requests out of the allocated limit.
    - **Single Emails**: Shows usage of single emails out of the total allowed quota.
-6. **Big Object Counter**: Displays the number of records currently stored in the big objects. Does not auto-update, must be refreshed manually.
+6. **Big Object Counter**: Displays the number of records currently stored in the big objects. Does not auto-update, must be refreshed manually with **Count All** or the row-level **Refresh** action. Counting runs asynchronously and the result is delivered as an event, which the component listens for. Up to RFLIB 11.2 that subscription was lost when you switched to another Ops Center tab and back, leaving the counts stale until the page was reloaded; **as of 11.3 the subscription survives tab switches**, so a count started after switching tabs updates the table as expected.
 
 ![Big Object Counter](https://github.com/j-fischer/rflib/blob/master/screenshots/Management_Console_Big_Object_Counter.png "Management Console Big Object Counter")
 

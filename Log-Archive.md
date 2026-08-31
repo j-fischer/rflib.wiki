@@ -7,6 +7,19 @@ Platform events are currently stored for up to 72 hours, after which they are di
 
 To activate writing log events to the archive, set the `Archive Log Level` to any level between `INFO` and `FATAL`. 
 
+## Archived Fields
+
+An archived record carries the date, the user, the Request ID, the log level, the context, the platform info, and the log messages of the original log event.
+
+**Since RFLIB 11.3** it also carries two fields that previously only existed on the live Platform Event:
+
+- **Log Source** – whether the log originated in `Apex`, `Flow`, `LWC`, `Aura`, `OmniStudio`, or `Platform` (see [Platform Diagnostics](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Platform-Diagnostics)). It is shown in the Log Monitor's **Source** column and can be searched with the matching filter.
+- **Stacktrace** – the stacktrace captured with the event, so the viewer's Stacktrace tab is no longer empty in Archive mode.
+
+Both fields are readable through the `RFLIB - Ops Center Access` and `RFLIB - Enable Client Logging` permission sets.
+
+The change is purely additive — the fields are optional and not part of the Big Object index, so upgrading preserves everything already archived. Big Objects cannot be updated after the fact, however, which means **records archived by earlier versions keep both values empty**. Those rows show a blank Source, are filtered out whenever the Source search field is set, and report “No stacktrace available.” in the viewer.
+
 ## Viewing Logs
 In Log Monitor, switch the Connection Mode to "Archive" (1), which will automatically query and display all logs for the current day and render the additional controls. There can only be a maximum of 50,000 log records be displayed at a given time. Use the date-time fields in the title bar (2) to query a subset of the logs that are stored in the archive. 
 If the start time is left blank, it will use the beginning of the current day. If the end time is left blank, it will use NOW as the end time for the query. 

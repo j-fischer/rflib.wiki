@@ -33,6 +33,7 @@ RFLIB reduces the learning curve for building enterprise-grade Salesforce applic
 - **Advanced Log Management**: Features include batched logging, log aggregation, and platform event-based reporting.
 - **Log Archiving**: Store logs in Big Objects for querying beyond Salesforce’s 72-hour limit.
 - **Integrated Dashboards**: Real-time and historical log review with filtering capabilities.
+- **Platform Diagnostics**: Report Salesforce's own failures — batch Apex errors, screen flow errors, and platform status alerts — as log events, so they reach the same dashboards, notifications, and forwarders as your own logs.
 - **Log Aggregation**: Use the observability feature to see error counts on daily and weekly basis, helping you identify when to take action and which errors to prioritize before reviewing the entire set of log messages. 
 
 ### Feature Switches
@@ -108,6 +109,7 @@ sf project deploy start -o <your_org_alias>
 
 **Step 4: Explore Specialized Features** (as needed)
 
+- [Platform Diagnostics](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Platform-Diagnostics) - For reporting Salesforce's own batch, flow, and platform failures as log events
 - [Trigger Framework](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-the-Trigger-Framework) - For trigger management
 - [Retryable Actions](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Retryable-Actions) - For reliable async processing
 - [HTTP Mocking](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-HTTP-Mocking) - For advanced integration development
@@ -117,4 +119,21 @@ sf project deploy start -o <your_org_alias>
 
 ### Forward Logs to External Systems
 
-- [Azure App Insights](https://github.com/j-fischer/rflib/wiki/Logging-to-Azure-App-Insights), [OpenTelemetry](https://github.com/j-fischer/rflib/wiki/Logging-to-OpenTelemetry), [AWS CloudWatch](https://github.co
+- [Azure App Insights](https://github.com/j-fischer/rflib/wiki/Logging-to-Azure-App-Insights) - Forward log events to Application Insights
+- [OpenTelemetry](https://github.com/j-fischer/rflib/wiki/Logging-to-OpenTelemetry) - Vendor-neutral OTLP/HTTP forwarding
+- [AWS CloudWatch](https://github.com/j-fischer/rflib/wiki/Logging-to-AWS-CloudWatch) - Forward log events to CloudWatch Logs
+- [Slack](https://github.com/j-fischer/rflib/wiki/Logging-to-Slack), [Microsoft Teams](https://github.com/j-fischer/rflib/wiki/Logging-to-Microsoft-Teams), [Google Chat](https://github.com/j-fischer/rflib/wiki/Logging-to-Google-Chat) - Real-time notifications for severe log events
+- [Pharos](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Pharos-Integration) - External analytics and error intelligence
+
+### Quick Reference
+
+- [Demo Project](https://github.com/j-fischer/rflib-demo) - See complete examples
+- [Ops Center Overview](https://github.com/j-fischer/rflib/wiki/Ops-Center-Overview) - Central monitoring hub
+
+---
+
+## Support
+
+For assistance, please refer to our [Wiki](https://github.com/j-fischer/rflib/wiki) or contact us via [GitHub issues](https://github.com/j-fischer/rflib/issues).
+
+Happy Coding!
