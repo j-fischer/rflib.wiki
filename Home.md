@@ -125,6 +125,10 @@ sf project deploy start -o <your_org_alias>
 - [Slack](https://github.com/j-fischer/rflib/wiki/Logging-to-Slack), [Microsoft Teams](https://github.com/j-fischer/rflib/wiki/Logging-to-Microsoft-Teams), [Google Chat](https://github.com/j-fischer/rflib/wiki/Logging-to-Google-Chat) - Real-time notifications for severe log events
 - [Pharos](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Pharos-Integration) - External analytics and error intelligence
 
+### Security and Compliance
+
+- [Security Questionnaire for Enterprise Evaluation](https://github.com/j-fischer/rflib/wiki/Security-Questionnaire-for-Enterprise-Evaluation) - Pre-answered enterprise security questionnaire to hand to your security team
+
 ### Quick Reference
 
 - [Demo Project](https://github.com/j-fischer/rflib-demo) - See complete examples
