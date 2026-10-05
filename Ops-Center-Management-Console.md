@@ -10,7 +10,7 @@ The Management Console provides a centralized interface to manage operational se
 
 ## Accessing the Management Console
 
-To access the Management Console, assign the `Ops Center Admin` Permission Set to relevant users. This ensures they have the appropriate level of access to manage settings within the Ops Center.
+To access the Management Console, assign the `RFLIB - Ops Center Access` Permission Set (`rflib_Ops_Center_Access`) to relevant users. This ensures they have the appropriate level of access to manage settings within the Ops Center.
 
 ## Log Archive Alert
 
