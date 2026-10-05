@@ -30,6 +30,8 @@ Effective logging is crucial for monitoring and debugging applications, especial
   - Inspect application events, log archives, and user permissions directly from the CLI.
   - Query and tune logger settings on the fly.
   - Ideal for use as a tool surface for LLM agents during debugging sessions.
+- **Package Upgrades**:
+  - Compare the RFLIB packages installed in an org with the latest released versions and upgrade them.
 
 ## Installation
 
@@ -100,7 +102,7 @@ It also switches every instrumented Flow to auto-layout and keeps its original `
 The `Terminate Transaction` option was added in **RFLIB 11.4.0**, so a Flow that uses it fails to deploy to an org running an older RFLIB version. To avoid producing Flows that won't deploy, the command checks the RFLIB package installed in the target org before it changes any files:
 
 - **RFLIB 11.4.0 or later:** fault paths are instrumented.
-- **An older RFLIB version, or RFLIB deployed as unpackaged source:** fault paths are skipped and a warning is shown. Start and decision logging are still added. Upgrade RFLIB in that org, for example with `sf rflib packages upgrade` (see the [plugin README](https://github.com/j-fischer/rflib-plugin#sf-rflib-packages-upgrade)), and run the command again.
+- **An older RFLIB version, or RFLIB deployed as unpackaged source:** fault paths are skipped and a warning is shown. Start and decision logging are still added. Upgrade RFLIB in that org, for example with [`sf rflib packages upgrade`](#sf-rflib-packages-upgrade), and run the command again.
 
 The check is a single read-only Tooling API query of the org's installed packages. The command doesn't change or deploy anything in the org; it only edits the Flow files under `--sourcepath`. Pass the org you'll deploy the instrumented Flows to. The flag is required even with `--skip-fault-paths`, although the org isn't queried in that case.
 
@@ -221,6 +223,44 @@ sf rflib debug userpermissions get --target-org myOrg --user-id 0057000000XXXXXX
 
 
 
+## RFLIB Package Commands
+
+### `sf rflib packages upgrade`
+
+Compares the RFLIB packages installed in the target org (RFLIB, RFLIB-FS, RFLIB-TF, RFLIB-PHAROS) with the latest released versions and upgrades them.
+
+```bash
+# Check the installed packages and choose which upgrades to install
+sf rflib packages upgrade --target-org myOrg
+
+# Only report the available upgrades
+sf rflib packages upgrade --target-org myOrg --dryrun
+
+# Install all available upgrades without prompting, waiting up to 60 minutes per installation
+sf rflib packages upgrade --target-org myOrg --no-prompt --wait 60
+```
+
+The command first prints a table with the installed version, the latest version, and the status of each installed package. It then works through the packages in dependency order (RFLIB, RFLIB-FS, RFLIB-TF, RFLIB-PHAROS):
+
+- **Where to find the latest versions:** read from the `packageAliases` in the RFLIB repository's [`sfdx-project.json`](https://github.com/j-fischer/rflib/blob/master/sfdx-project.json) every time the command runs, so the plugin doesn't need an update when a new RFLIB version is released.
+- **Prompts:** for each package with a newer version, the command asks whether to install it. A prompt left unanswered for five minutes counts as no.
+- **Installation:** upgrades are installed one at a time by package version ID, with the same defaults as `sf package install`: all Apex in the org is compiled, name conflicts block the install, and new components are accessible to admins only.
+- **Failures:** if an installation fails, or is still running when the `--wait` time elapses, the remaining upgrades are skipped because they may depend on it. An installation that timed out continues in the org; check it with `sf package install report` and the reported request ID.
+- **Packages that aren't installed:** only reported, together with their latest version and package ID. The command never installs a package that isn't already present.
+
+The running user needs permission to install packages in the target org.
+
+> **⚠️ Read the [CHANGELOG](https://github.com/j-fischer/rflib/blob/master/CHANGELOG.md) before upgrading.** The command upgrades straight to the latest version and does not check for breaking changes between the installed and the latest version. Because every installation compiles all Apex in the org, code that doesn't match a changed RFLIB interface blocks the install. For example, upgrading RFLIB-TF to 4.0.0 requires the phased deployment described in [Upgrading to RFLIB-TF 4.0.0](Getting-Started-with-Retryable-Actions#upgrading-to-rflib-tf-400). Run the command with `--dryrun` first, and try the upgrade in a sandbox before production.
+
+#### Command Options
+
+- `--target-org (-o)`: Username or alias of the target org *(required)*
+- `--dryrun (-d)`: Report the available upgrades without installing them
+- `--no-prompt (-r)`: Install all available upgrades without asking for confirmation. Use it in scripts and CI jobs. Required to install upgrades when using `--json`; with `--json` alone, the command only reports
+- `--wait (-w)`: Minutes to wait for each installation to complete (default 30). `0` submits the first installation request without waiting
+
+The command requires plugin version 0.20.0 or later.
+
 ## Examples
 
 - **Add logging to Apex classes**:
@@ -238,6 +278,10 @@ sf rflib debug userpermissions get --target-org myOrg --user-id 0057000000XXXXXX
 - **Preview Flow instrumentation for the org you deploy to**:
   ```bash
   sf rflib logging flow instrument --target-org myOrg --sourcepath force-app/main/default/flows --dryrun
+  ```
+- **Check which RFLIB packages in an org can be upgraded**:
+  ```bash
+  sf rflib packages upgrade --target-org myOrg --dryrun
   ```
 
 ## Additional Resources
