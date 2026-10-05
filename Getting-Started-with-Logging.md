@@ -326,15 +326,40 @@ If you need more work to do in the transaction finalizer other than logging, con
 
 Logging is also supported in Process Builder and Flow using Apex Actions.
 
-In Process Builder, define an Action with the Action Type `Apex`, give it a unique name and then select the Apex Class `Log Message`. Fill out the fields to log a message during the Process Builder execution. Please note that there are two optional parameters that can be configured when clicking at the `Add Row` button at the bottom of the form. The screenshot below illustrates the configuration.
+In Process Builder, define an Action with the Action Type `Apex`, give it a unique name and then select the Apex Class `Log Message`. Fill out the fields to log a message during the Process Builder execution. Please note that the optional parameters described below can be configured when clicking at the `Add Row` button at the bottom of the form. The screenshot below illustrates the configuration.
 
 ![alt text](https://github.com/j-fischer/rflib/blob/master/screenshots/Log_Message_Action_Process_Builder.png 'Process Builder Log Message Action')
 
-In Flow Builder, add an `Action` element to your Flow. When the New Action modal appears, select `RFLIB` as the category on the left and search for the `Log Message` action in the right column. Once selected, fill out the standard action fields by giving it a unique name and define your log parameters. Please note that there are two optional parameters that can be configured by enabling the toggle at the bottom of the form. The screenshot below illustrates the configuration.
+In Flow Builder, add an `Action` element to your Flow. When the New Action modal appears, select `RFLIB` as the category on the left and search for the `Log Message` action in the right column. Once selected, fill out the standard action fields by giving it a unique name and define your log parameters. Please note that the optional parameters described below can be configured by enabling the toggle at the bottom of the form. The screenshot below illustrates the configuration.
 
 ![alt text](https://github.com/j-fischer/rflib/blob/master/screenshots/Log_Message_Action_Flow.png 'Flow Builder Log Message Action')
 
 **Unlike displayed in the screenshots, please avoid using batched logging, it should only be set to `true` in very rare cases.**
+
+The `Log Message` action takes the following parameters:
+
+| Parameter | Required | Description |
+|-----------|----------|-------------|
+| `Context` | Yes | The context of the log message, typically the name of the Flow. Maximum 40 characters. |
+| `Log Level` | Yes | `TRACE`, `DEBUG`, `INFO`, `WARN`, `ERROR`, or `FATAL`. Unknown values are logged as `DEBUG`. |
+| `Message` | Yes | The log message. Supports merge fields and expressions. |
+| `Use Batch Reporting` | No | Reports the message using batch reporting. Defaults to `false`. |
+| `Message Arguments` | No | A Text collection variable whose values replace the `{0}`, `{1}`, ... placeholders in the message. Usually not needed, because `Message` already supports merge fields. |
+| `Terminate Transaction` | No | Since **RFLIB 11.4**. Logs the message and then fails the Flow. Defaults to `false`. See [Logging and Stopping a Flow on a Fault Path](#logging-and-stopping-a-flow-on-a-fault-path). |
+
+#### Logging and Stopping a Flow on a Fault Path
+
+A fault path normally *handles* the fault: once an element has one, the Flow no longer fails, the transaction is not rolled back, and the user sees no error. Adding a `Log Message` action to a fault path to record the error therefore used to swallow it.
+
+Since **RFLIB 11.4**, the `Terminate Transaction` option logs the message and then throws an exception, so the Flow fails the same way it would without a fault path: the transaction is rolled back and the standard error is shown. Use it as the last step of a fault path that should log the fault without hiding it, for example with the `ERROR` log level and a message that includes `{!$Flow.FaultMessage}`.
+
+When the option is checked:
+
+- **The log event is published right away**, even when `Use Batch Reporting` is checked or batch reporting is configured in the [Logger Settings](Logger-Settings). `rflib_Log_Event__e` is published immediately, so the event survives the rollback. As with any other message, an event is only published if the log level reaches the `Log Event Reporting Level`, so use `ERROR` or `FATAL` on fault paths.
+- **The message becomes the Flow's error message.** The exception carries the log message, with any `Message Arguments` applied, so it is what the user sees in a screen flow and what appears in the Flow error email. Masking rules are not applied to it, so do not include sensitive data in a terminating message. If the message is empty at runtime, a default text is used instead.
+- **Bulkified Flows terminate together.** When a record-triggered or otherwise bulkified Flow logs several messages in one invocation and any of them terminates the transaction, all interviews in that invocation fail. To stay within the Publish Immediate DML limit, their messages are combined into a single log event, published at the most severe of their log levels.
+
+The option is unchecked by default, so existing Flows are not affected. The [RFLIB Plugin for Salesforce CLI](RFLIB-Plugin-for-Salesforce-CLI#flow-instrumentation) uses it on the fault paths it creates when instrumenting Flows.
 
 ### Logging Recommendations
 

@@ -1,6 +1,6 @@
 ## Overview
 
-The RFLIB Plugin for Salesforce CLI accelerates the adoption of the RFLIB logging library by automating the instrumentation of logging statements into your Salesforce codebase. This plugin eliminates manual effort, promotes consistency, and ensures comprehensive logging coverage across your Apex classes, Lightning Web Components (LWC), and Aura components.
+The RFLIB Plugin for Salesforce CLI accelerates the adoption of the RFLIB logging library by automating the instrumentation of logging statements into your Salesforce codebase. This plugin eliminates manual effort, promotes consistency, and ensures comprehensive logging coverage across your Apex classes, Lightning Web Components (LWC), Aura components, and Flows.
 
 ## Why Use the Plugin?
 
@@ -20,6 +20,7 @@ Effective logging is crucial for monitoring and debugging applications, especial
   - Apex classes, including test classes.
   - Lightning Web Components (LWC).
   - Aura components.
+  - Flows, including error logging on fault paths.
 - **Customizable Behavior**:
   - Includes options to skip certain structures like `if/else` blocks.
   - Formats code using Prettier for consistent style.
@@ -65,6 +66,45 @@ Add logging to Aura components' controllers, helpers, and renderers.
 ```bash
 sf rflib logging aura instrument --sourcepath <directory> [--dryrun] [--prettier] [--no-if]
 ```
+
+### Flow Instrumentation
+
+Add RFLIB `Log Message` actions to Flows and Auto-Launched Flows.
+
+```bash
+sf rflib logging flow instrument --target-org <org> --sourcepath <directory> [--dryrun] [--skip-instrumented] [--skip-fault-paths]
+```
+
+The command adds:
+
+- A log at the start of the Flow.
+- A log for each decision outcome, so you can see which branch was taken.
+- An `ERROR` log on the fault path of every element that can fail: Actions, Apex Plugins, Create, Delete, Get and Update Records, and Waits. The message names the failing element and includes `{!$Flow.FaultMessage}`, the values the element used as input, the triggering record ID, and the Flow's input variables.
+  - If the element already has a fault path, the log action is inserted as its first step and the existing path continues as before.
+  - If the element has no fault path, one is created that logs the error and then stops the Flow with the `Terminate Transaction` option of the `Log Message` action. The Flow still fails, rolls back, and shows the error just like an unhandled fault, so its behavior does not change. See [Logging and Stopping a Flow on a Fault Path](Getting-Started-with-Logging#logging-and-stopping-a-flow-on-a-fault-path).
+
+It also switches every instrumented Flow to auto-layout and keeps its original `processType`.
+
+#### Command Options
+
+- `--target-org (-o)`: Username or alias of the org the Flows will be deployed to. Its RFLIB version decides whether fault paths are instrumented, see below *(required)*
+- `--sourcepath (-s)`: Directory containing Flow files to instrument
+- `--dryrun (-d)`: Preview changes without modifying files
+- `--skip-instrumented`: Do not instrument files where RFLIB logging is already present
+- `--skip-fault-paths`: Do not add error logging to fault paths or create fault paths for elements without one, regardless of the RFLIB version in the target org
+- `--verbose (-v)`: Print paths of the files that would be modified (useful with `--dryrun`)
+- `--exclude (-e)`: Exclude files or directories from instrumentation based on a glob pattern
+
+#### Why `--target-org` Is Required
+
+The `Terminate Transaction` option was added in **RFLIB 11.4.0**, so a Flow that uses it fails to deploy to an org running an older RFLIB version. To avoid producing Flows that won't deploy, the command checks the RFLIB package installed in the target org before it changes any files:
+
+- **RFLIB 11.4.0 or later:** fault paths are instrumented.
+- **An older RFLIB version, or RFLIB deployed as unpackaged source:** fault paths are skipped and a warning is shown. Start and decision logging are still added. Upgrade RFLIB in that org, for example with `sf rflib packages upgrade` (see the [plugin README](https://github.com/j-fischer/rflib-plugin#sf-rflib-packages-upgrade)), and run the command again.
+
+The check is a single read-only Tooling API query of the org's installed packages. The command doesn't change or deploy anything in the org; it only edits the Flow files under `--sourcepath`. Pass the org you'll deploy the instrumented Flows to. The flag is required even with `--skip-fault-paths`, although the org isn't queried in that case.
+
+Fault path instrumentation requires plugin version 0.21.0 or later.
 
 ## RFLIB Debug Commands
 
@@ -194,6 +234,10 @@ sf rflib debug userpermissions get --target-org myOrg --user-id 0057000000XXXXXX
 - **Instrument and format LWC components**:
   ```bash
   sf rflib logging lwc instrument --sourcepath force-app/main/default/lwc --prettier
+  ```
+- **Preview Flow instrumentation for the org you deploy to**:
+  ```bash
+  sf rflib logging flow instrument --target-org myOrg --sourcepath force-app/main/default/flows --dryrun
   ```
 
 ## Additional Resources
