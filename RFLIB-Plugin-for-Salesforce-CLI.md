@@ -31,7 +31,7 @@ Effective logging is crucial for monitoring and debugging applications, especial
   - Query and tune logger settings on the fly.
   - Ideal for use as a tool surface for LLM agents during debugging sessions.
 - **Package Upgrades**:
-  - Compare the RFLIB packages installed in an org with the latest versions in the RFLIB repository and upgrade them.
+  - Compare the RFLIB packages installed in an org with the latest released versions and upgrade them.
 
 ## Installation
 
@@ -227,7 +227,7 @@ sf rflib debug userpermissions get --target-org myOrg --user-id 0057000000XXXXXX
 
 ### `sf rflib packages upgrade`
 
-Compares the RFLIB packages installed in the target org (RFLIB, RFLIB-FS, RFLIB-TF, RFLIB-PHAROS) with the latest versions listed in the RFLIB repository and upgrades them.
+Compares the RFLIB packages installed in the target org (RFLIB, RFLIB-FS, RFLIB-TF, RFLIB-PHAROS) with the latest released versions and upgrades them.
 
 ```bash
 # Check the installed packages and choose which upgrades to install
@@ -240,9 +240,10 @@ sf rflib packages upgrade --target-org myOrg --dryrun
 sf rflib packages upgrade --target-org myOrg --no-prompt --wait 60
 ```
 
-The command first prints a table with the installed version, the latest version, and the status of each installed package. It then works through the packages in dependency order (RFLIB, RFLIB-FS, RFLIB-TF, RFLIB-PHAROS):
+The command first prints a table with the installed version, the latest released version, and the status of each installed package. It then works through the packages in dependency order (RFLIB, RFLIB-FS, RFLIB-TF, RFLIB-PHAROS):
 
-- **Where to find the latest versions:** read from the `packageAliases` in the RFLIB repository's [`sfdx-project.json`](https://github.com/j-fischer/rflib/blob/master/sfdx-project.json) on `master` every time the command runs, so the plugin doesn't need an update when a new RFLIB version is released. The newest alias of each package counts as its latest version, whether or not that version has been released yet (see the note below).
+- **Where to find the latest versions:** the versions of each package are read from the `packageAliases` in the RFLIB repository's [`sfdx-project.json`](https://github.com/j-fischer/rflib/blob/master/sfdx-project.json) every time the command runs, so the plugin doesn't need an update when a new RFLIB version is released.
+- **Only released versions:** a version is listed in `sfdx-project.json` as soon as it is created, before it is promoted to a released version. The command therefore asks Salesforce for the release state of each version, newest first, with a read-only Tooling API query of `SubscriberPackageVersion.ReleaseState` in the target org, and only offers the newest released version. Newer versions that aren't released yet are skipped and reported, for example `RFLIB: skipped version(s) 11.5.0-1 because they aren't released yet. The latest released version is 11.4.0-1.` A package without any released version gets the status *No released version* and is not upgraded. If the release state can't be checked, the command stops before installing anything.
 - **Prompts:** for each package with a newer version, the command asks whether to install it. A prompt left unanswered for five minutes counts as no.
 - **Installation:** upgrades are installed one at a time by package version ID, with the same defaults as `sf package install`: all Apex in the org is compiled, name conflicts block the install, and new components are accessible to admins only.
 - **Failures:** if an installation fails, or is still running when the `--wait` time elapses, the remaining upgrades are skipped because they may depend on it. An installation that timed out continues in the org; check it with `sf package install report` and the reported request ID.
@@ -252,13 +253,11 @@ The running user needs permission to install packages in the target org.
 
 > **⚠️ Read the [CHANGELOG](https://github.com/j-fischer/rflib/blob/master/CHANGELOG.md) before upgrading.** The command upgrades straight to the latest version and does not check for breaking changes between the installed and the latest version. Because every installation compiles all Apex in the org, code that doesn't match a changed RFLIB interface blocks the install. For example, upgrading RFLIB-TF to 4.0.0 requires the phased deployment described in [Upgrading to RFLIB-TF 4.0.0](Getting-Started-with-Retryable-Actions#upgrading-to-rflib-tf-400). Run the command with `--dryrun` first, and try the upgrade in a sandbox before production.
 
-> **⚠️ The latest version may not be released yet.** A package version is added to `sfdx-project.json` when it is created, and only promoted to a released version later, when it has passed the release tests. If those changes reach `master` before the promotion, the command offers that unreleased (beta) version as the upgrade. Salesforce doesn't install beta versions in production orgs, so the installation fails there. In a sandbox or scratch org the beta version installs, but it can't be upgraded later; you would have to uninstall it first. Before you confirm an upgrade, check that the version shown under *Latest Version* has a [release tag](https://github.com/j-fischer/rflib/tags), for example `RFLIB_v11.4.0`. The tag is only created after the version has been promoted; a CHANGELOG entry can appear before that.
-
 #### Command Options
 
 - `--target-org (-o)`: Username or alias of the target org *(required)*
 - `--dryrun (-d)`: Report the available upgrades without installing them
-- `--no-prompt (-r)`: Install all available upgrades without asking for confirmation. Use it in scripts and CI jobs. Required to install upgrades when using `--json`; with `--json` alone, the command only reports
+- `--no-prompt (-r)`: Install all available upgrades without asking for confirmation. Use it in scripts and CI jobs. Required to install upgrades when using `--json`; with `--json` alone, the command only reports. In the JSON output, the versions skipped because they aren't released are listed in the `unreleasedVersions` property of each package
 - `--wait (-w)`: Minutes to wait for each installation to complete (default 30). `0` submits the first installation request without waiting
 
 The command requires plugin version 0.20.0 or later.
