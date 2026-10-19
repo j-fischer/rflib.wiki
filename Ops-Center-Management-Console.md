@@ -12,6 +12,17 @@ The Management Console provides a centralized interface to manage operational se
 
 To access the Management Console, assign the `RFLIB - Ops Center Access` Permission Set (`rflib_Ops_Center_Access`) to relevant users. This ensures they have the appropriate level of access to manage settings within the Ops Center.
 
+As of RFLIB 11.5, the permission set no longer lets users make changes they could not make in Setup. The components check the user's own permissions on the server:
+
+| Component | Required permission |
+|---|---|
+| Ops Center Public Group Manager | The user's own right to change the group's membership in Setup. |
+| Autoproc Permission Set Manager | `Assign Permission Sets` |
+| Job Status for RFLIB Scheduled Jobs | None beyond the permission set, but only the RFLIB jobs and the classes listed in the `Ops_Center_Schedulable_Classes` [Global Setting](Global-Config-Settings) can be scheduled or deleted. |
+| Logger Settings (tab) | Create, edit or delete access to the custom setting, granted by `Customize Application` or `Configure Custom Settings`. |
+
+Users without the required permission still see the component, but the change fails with an error message.
+
 ## Log Archive Alert
 
 At the top of the Management Console, the **Log Archive Alert** banner provides an at-a-glance summary of recent severe log activity drawn from the Log Archive Big Object (`rflib_Logs_Archive__b`). When one or more matching records exist, the banner shows a count per level (for example, *3 ERROR, 1 FATAL in the last 24 hours*) and links directly to the **Log Monitor** tab for investigation. The banner uses a red (error) theme when ERROR or FATAL events are present and a yellow (warning) theme otherwise. If no matching records exist, the banner stays hidden, and if the lookback window is too large to summarize fully, it shows an advisory so a real alert is never silently suppressed.
@@ -68,6 +79,8 @@ This section allows administrators to assign specific permission sets to Salesfo
 ## Components
 
 Please note that all components are build generically, meaning that you can add them to your own App Pages with different configuration attributes and use them for other purposes in your org. Check out the Flexipage in App Builder or the source code for more details. 
+
+As of RFLIB 11.5, the **RFLIB Apex Job Scheduler** component only schedules and deletes jobs for the RFLIB jobs listed above and for the classes in the `Ops_Center_Schedulable_Classes` [Global Setting](Global-Config-Settings). If you use the component for your own jobs, add their Apex class names to that setting as a comma-separated list. Otherwise the component shows an error naming the class that needs to be added.
 
 ---
 
