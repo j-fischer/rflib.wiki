@@ -46,6 +46,8 @@ Because the component is generic, you can add it to any App Page with different 
 
 1. **Users Who Do Not Have Client Logging Enabled**: Displays a list of users who currently do not have client-side logging enabled, including their email, phone, and profile information. This permission set should be assigned to all users. 
 2. **Users Who Have Ops Center Access**: Lists users with access to the Ops Center. This section allows reviewing users with their associated profiles and contact details.
+
+   Both lists use the **RFLIB User Permission Assignments** component. As of RFLIB 11.5 its pagination controls show the current page in a box where you can type a page number and press **Enter**, and a **Rows per page** selector (10, 25, 50 or 100). The component's `Default Page Size` attribute in the Lightning App Builder sets the rows shown when the page loads (default 25).
 3. **Ops Center Public Group Manager**: Provides functionality to add or manage public group users for Ops Center-related activities. You can search for and add users. All Ops Center users that are not System Administrators should be assigned to this group in order to get access to the App Event Dashboard.
 4. **Job Status for RFLIB Scheduled Jobs**: Displays the status of the Scheduled jobs, including next run time, CRON expression, and class name. This section also allows you to delete/(re)schedule the job. RFLIB's Jobs are:
    - **Application Event Archiver**: Archive application events by storing them in the Big Object.

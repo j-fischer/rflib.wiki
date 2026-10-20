@@ -16,7 +16,7 @@ An archived record carries the date, the user, the Request ID, the log level, th
 - **Log Source** – whether the log originated in `Apex`, `Flow`, `LWC`, `Aura`, `OmniStudio`, or `Platform` (see [Platform Diagnostics](https://github.com/j-fischer/rflib/wiki/Getting-Started-with-Platform-Diagnostics)). It is shown in the Log Monitor's **Source** column and can be searched with the matching filter.
 - **Stacktrace** – the stacktrace captured with the event, so the viewer's Stacktrace tab is no longer empty in Archive mode.
 
-Both fields are readable through the `RFLIB - Ops Center Access` and `RFLIB - Enable Client Logging` permission sets.
+Both fields are readable through the `RFLIB - Ops Center Access` and `RFLIB - Enable Client Logging` permission sets, and as of RFLIB 11.5 through `RFLIB - Big Object Explorer Access`.
 
 The change is purely additive — the fields are optional and not part of the Big Object index, so upgrading preserves everything already archived. Big Objects cannot be updated after the fact, however, which means **records archived by earlier versions keep both values empty**. Those rows show a blank Source, are filtered out whenever the Source search field is set, and report “No stacktrace available.” in the viewer.
 
