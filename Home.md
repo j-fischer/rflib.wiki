@@ -6,6 +6,12 @@
 
 RFLIB helps developers create clean, production-ready Salesforce code with a high level of operational supportability. Inspired by Dan Appleman's logging design patterns, RFLIB provides robust tools for logging, diagnostics, and feature toggling, ensuring better visibility and control for both development and production environments.
 
+## Watch the Overview
+
+[![Observability for free: accountable Salesforce code, written by people or AI agents (RFLIB 2026)](https://img.youtube.com/vi/iO3mxObzIP4/maxresdefault.jpg)](https://youtu.be/iO3mxObzIP4)
+
+_Observability for free: accountable Salesforce code, written by people or AI agents_ — a walkthrough of what RFLIB gives you and how to use it.
+
 ## Why Choose RFLIB?
 
 RFLIB reduces the learning curve for building enterprise-grade Salesforce applications by providing:
